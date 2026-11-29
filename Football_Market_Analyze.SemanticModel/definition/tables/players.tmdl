@@ -1,0 +1,234 @@
+table players
+	lineageTag: 81cc0ff7-3a87-40b1-a87f-3f50cacd9c28
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e2a51df-f788-471a-b50b-cd1c05c28fb1
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 98acf676-d234-4036-a0ff-244d399e44c5
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: cd1b23b6-4ca2-4a3a-806c-68e8226baff0
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: e342e511-4cc4-4217-928e-104b43f7cd50
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_season
+		dataType: int64
+		formatString: 0
+		lineageTag: 04254b3b-5be2-4627-a55a-3fe5eff861b5
+		summarizeBy: sum
+		sourceColumn: last_season
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bf426561-6512-41a9-ba13-b27fb6744055
+		summarizeBy: sum
+		sourceColumn: current_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_code
+		dataType: string
+		lineageTag: 1696bcc0-f9d1-40cd-8796-aa1ebc8fc2de
+		summarizeBy: none
+		sourceColumn: player_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_birth
+		dataType: string
+		lineageTag: 08a088cc-7dba-4f4f-9e3a-1f380e289e9e
+		summarizeBy: none
+		sourceColumn: country_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column city_of_birth
+		dataType: string
+		lineageTag: 15364f1d-c0c8-406c-9104-3ed716b5f7ef
+		summarizeBy: none
+		sourceColumn: city_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_citizenship
+		dataType: string
+		lineageTag: ee8d0c17-6e57-4e2d-8a6e-4653fc70b9ac
+		summarizeBy: none
+		sourceColumn: country_of_citizenship
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 78162475-3bce-4528-8165-405f86f8c862
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_position
+		dataType: string
+		lineageTag: b777c982-c8a8-46fa-a5f3-e1fa278f2e02
+		summarizeBy: none
+		sourceColumn: sub_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: c1756d08-0f15-4e64-a861-982b0748f107
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column foot
+		dataType: string
+		lineageTag: 7c2162ed-dbe2-4d85-a32b-ae3ddc14e729
+		summarizeBy: none
+		sourceColumn: foot
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_in_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: e9e99172-6997-428f-ac23-b978a320bf95
+		summarizeBy: sum
+		sourceColumn: height_in_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_expiration_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6c4ee1fb-0761-4bf3-a28a-b67e2b759454
+		summarizeBy: none
+		sourceColumn: contract_expiration_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column agent_name
+		dataType: string
+		lineageTag: ade494f0-f76a-4d42-9523-371e4ff507fd
+		summarizeBy: none
+		sourceColumn: agent_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column image_url
+		dataType: string
+		lineageTag: aa7a2406-a86f-4461-85ac-78bb12a1bf1c
+		summarizeBy: none
+		sourceColumn: image_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column international_caps
+		dataType: int64
+		formatString: 0
+		lineageTag: f3cbd61c-38d6-457e-9bdf-243ae5831c26
+		summarizeBy: sum
+		sourceColumn: international_caps
+
+		annotation SummarizationSetBy = Automatic
+
+	column international_goals
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ede518d-59cc-4fe7-94b4-37ae12ed62fb
+		summarizeBy: sum
+		sourceColumn: international_goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_national_team_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2befb922-9ab9-470c-95c0-ee44a4f87e46
+		summarizeBy: sum
+		sourceColumn: current_national_team_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: a670fec9-7644-499e-94e9-da0f704d79c9
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_domestic_competition_id
+		dataType: string
+		lineageTag: 4898a881-c520-41ef-b2be-d96657968859
+		summarizeBy: none
+		sourceColumn: current_club_domestic_competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_name
+		dataType: string
+		lineageTag: 1a141335-7c27-4539-bc17-4f67518286ac
+		summarizeBy: none
+		sourceColumn: current_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_in_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 481059f7-62bd-41db-bd31-8826ba1a75ed
+		summarizeBy: sum
+		sourceColumn: market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column highest_market_value_in_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 3073b7a2-337f-4ce8-8528-d62d598fc544
+		summarizeBy: sum
+		sourceColumn: highest_market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition players = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\players.csv"),[Delimiter=",", Columns=26, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", Int64.Type}, {"first_name", type text}, {"last_name", type text}, {"name", type text}, {"last_season", Int64.Type}, {"current_club_id", Int64.Type}, {"player_code", type text}, {"country_of_birth", type text}, {"city_of_birth", type text}, {"country_of_citizenship", type text}, {"date_of_birth", type datetime}, {"sub_position", type text}, {"position", type text}, {"foot", type text}, {"height_in_cm", Int64.Type}, {"contract_expiration_date", type datetime}, {"agent_name", type text}, {"image_url", type text}, {"international_caps", Int64.Type}, {"international_goals", Int64.Type}, {"current_national_team_id", Int64.Type}, {"url", type text}, {"current_club_domestic_competition_id", type text}, {"current_club_name", type text}, {"market_value_in_eur", Int64.Type}, {"highest_market_value_in_eur", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "a9b0bdb2508046f09d5e",
+  "position": {
+    "x": 1390,
+    "y": 120,
+    "z": 6000,
+    "height": 150,
+    "width": 490,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Expiring Contracts"
+                }
+              },
+              "queryRef": "_Measures.Expiring Contracts",
+              "nativeQueryRef": "Expiring Contracts"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6a91b21370a786ac16bc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Expiring Contracts"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

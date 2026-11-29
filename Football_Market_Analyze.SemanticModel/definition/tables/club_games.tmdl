@@ -1,0 +1,111 @@
+table club_games
+	lineageTag: 72e53d06-84b0-488f-be42-a4dcc4e32e08
+
+	column game_id
+		dataType: int64
+		formatString: 0
+		lineageTag: aa638d1d-9c73-4746-8e37-2ba8e122b325
+		summarizeBy: sum
+		sourceColumn: game_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: aed4abb9-7bfa-4ded-9e15-0015e9b42314
+		summarizeBy: sum
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column own_goals
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d8fcd01-4073-4e53-b7a1-0bfe65d59b33
+		summarizeBy: sum
+		sourceColumn: own_goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column own_position
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f02ff9e-bdbc-4fb6-920c-badee90285c4
+		summarizeBy: sum
+		sourceColumn: own_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column own_manager_name
+		dataType: string
+		lineageTag: dbddcd25-82ae-415a-b49c-07c7bba62589
+		summarizeBy: none
+		sourceColumn: own_manager_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_id
+		dataType: int64
+		formatString: 0
+		lineageTag: faaddaaa-f856-453f-9862-e60a324ce7ae
+		summarizeBy: sum
+		sourceColumn: opponent_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_goals
+		dataType: int64
+		formatString: 0
+		lineageTag: 07c6bd24-71fd-4044-b97d-09d67bdc4140
+		summarizeBy: sum
+		sourceColumn: opponent_goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_position
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fd4133d-abbe-4734-842a-3c898f8592b0
+		summarizeBy: sum
+		sourceColumn: opponent_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column opponent_manager_name
+		dataType: string
+		lineageTag: 870c8491-8b48-42e5-9477-b9c80b53c534
+		summarizeBy: none
+		sourceColumn: opponent_manager_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosting
+		dataType: string
+		lineageTag: 08ef2a9b-8a23-4d96-9dcb-e6808e77d0ca
+		summarizeBy: none
+		sourceColumn: hosting
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_win
+		dataType: int64
+		formatString: 0
+		lineageTag: c21eca4c-a894-4163-ad7d-a0ea0673c6c2
+		summarizeBy: sum
+		sourceColumn: is_win
+
+		annotation SummarizationSetBy = Automatic
+
+	partition club_games = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\club_games.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"game_id", Int64.Type}, {"club_id", Int64.Type}, {"own_goals", Int64.Type}, {"own_position", Int64.Type}, {"own_manager_name", type text}, {"opponent_id", Int64.Type}, {"opponent_goals", Int64.Type}, {"opponent_position", Int64.Type}, {"opponent_manager_name", type text}, {"hosting", type text}, {"is_win", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

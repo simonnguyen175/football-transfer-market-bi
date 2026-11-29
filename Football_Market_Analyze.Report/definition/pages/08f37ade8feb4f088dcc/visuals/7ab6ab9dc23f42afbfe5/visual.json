@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7ab6ab9dc23f42afbfe5",
+  "position": {
+    "x": 1390,
+    "y": 120,
+    "z": 6000,
+    "height": 150,
+    "width": 490,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Paid Deals"
+                }
+              },
+              "queryRef": "_Measures.Paid Deals",
+              "nativeQueryRef": "Paid Deals"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

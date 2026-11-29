@@ -1,0 +1,214 @@
+table games
+	lineageTag: cd9189f8-87e4-4362-8064-76e6350e1dd5
+
+	column game_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c5da253-8417-42e4-a5d2-f588d1beaa74
+		summarizeBy: sum
+		sourceColumn: game_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		lineageTag: 0a8598c9-f58c-4473-8c85-ee29ba5f40b0
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: int64
+		formatString: 0
+		lineageTag: 545f1933-f9b2-4a3f-87a2-4fe3666795bc
+		summarizeBy: sum
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column round
+		dataType: string
+		lineageTag: f7691114-ac87-4856-bfcd-c65210e8e582
+		summarizeBy: none
+		sourceColumn: round
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 36425448-d6cc-48f4-9cf8-ece796844b57
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column home_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b63aed1-63e0-492c-bebe-3094de944101
+		summarizeBy: sum
+		sourceColumn: home_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 73ddf2c5-aaad-457d-9517-0251fc4f1016
+		summarizeBy: sum
+		sourceColumn: away_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_club_goals
+		dataType: int64
+		formatString: 0
+		lineageTag: ec13375e-8d77-4edc-b803-b7f81ad5da67
+		summarizeBy: sum
+		sourceColumn: home_club_goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_club_goals
+		dataType: int64
+		formatString: 0
+		lineageTag: b315eaf0-ae9c-4b5f-917e-497a92ae643a
+		summarizeBy: sum
+		sourceColumn: away_club_goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_club_position
+		dataType: int64
+		formatString: 0
+		lineageTag: 19523e01-9304-48a3-ac3b-078265b00f46
+		summarizeBy: sum
+		sourceColumn: home_club_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_club_position
+		dataType: int64
+		formatString: 0
+		lineageTag: cc37182d-4b51-4bcf-95de-2a3e6831b093
+		summarizeBy: sum
+		sourceColumn: away_club_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_club_manager_name
+		dataType: string
+		lineageTag: 8790e680-044c-4e4b-8d7e-17e41b490875
+		summarizeBy: none
+		sourceColumn: home_club_manager_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_club_manager_name
+		dataType: string
+		lineageTag: abe60677-505f-4540-81ab-c24426662bb5
+		summarizeBy: none
+		sourceColumn: away_club_manager_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium
+		dataType: string
+		lineageTag: 8658b105-3048-4891-8b62-313874bb795f
+		summarizeBy: none
+		sourceColumn: stadium
+
+		annotation SummarizationSetBy = Automatic
+
+	column attendance
+		dataType: int64
+		formatString: 0
+		lineageTag: c0389c8a-8d02-4fac-b8c5-bdb8ebefa9c2
+		summarizeBy: sum
+		sourceColumn: attendance
+
+		annotation SummarizationSetBy = Automatic
+
+	column referee
+		dataType: string
+		lineageTag: 8c4a5990-9436-49b6-a168-7123efca7b97
+		summarizeBy: none
+		sourceColumn: referee
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: f5a46f5b-1de2-47da-ae1d-f4d6d11df825
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_club_formation
+		dataType: string
+		lineageTag: 0c39f514-08b9-44af-b216-b4d8ba70e38d
+		summarizeBy: none
+		sourceColumn: home_club_formation
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_club_formation
+		dataType: string
+		lineageTag: 4550040c-54c9-42ed-9240-54664f014ad7
+		summarizeBy: none
+		sourceColumn: away_club_formation
+
+		annotation SummarizationSetBy = Automatic
+
+	column home_club_name
+		dataType: string
+		lineageTag: 41b4b029-25a6-444e-a57f-46b61a5541a2
+		summarizeBy: none
+		sourceColumn: home_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column away_club_name
+		dataType: string
+		lineageTag: 98c562b7-4a95-4f4a-97e7-decc55abb0a4
+		summarizeBy: none
+		sourceColumn: away_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column aggregate
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 9ea12038-8b5e-4014-8717-9371797362a6
+		summarizeBy: none
+		sourceColumn: aggregate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column competition_type
+		dataType: string
+		lineageTag: cce8fee0-d776-49af-b2df-661f11b3eb56
+		summarizeBy: none
+		sourceColumn: competition_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition games = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\games.csv"),[Delimiter=",", Columns=23, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"game_id", Int64.Type}, {"competition_id", type text}, {"season", Int64.Type}, {"round", type text}, {"date", type date}, {"home_club_id", Int64.Type}, {"away_club_id", Int64.Type}, {"home_club_goals", Int64.Type}, {"away_club_goals", Int64.Type}, {"home_club_position", Int64.Type}, {"away_club_position", Int64.Type}, {"home_club_manager_name", type text}, {"away_club_manager_name", type text}, {"stadium", type text}, {"attendance", Int64.Type}, {"referee", type text}, {"url", type text}, {"home_club_formation", type text}, {"away_club_formation", type text}, {"home_club_name", type text}, {"away_club_name", type text}, {"aggregate", type time}, {"competition_type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

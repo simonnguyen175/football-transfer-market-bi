@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "039bdd2c43ce43878342",
+  "position": {
+    "x": 40,
+    "y": 150,
+    "z": 1,
+    "height": 880,
+    "width": 1840,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Spend the €100m on 1–2 key players at €30–100m each, not on many cheap signings.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Top-club signings at €30–60m became regular starters 50.0% of the time, at €60–100m 60.7%, under €10m only 18.9%. (Page 4 Deal Success)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Scout the Bundesliga first.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Top clubs paid 0.88x market value for Bundesliga players and 49.2% became starters; for Premier League players 1.04x and 34.1%. (Page 2 Where and When to Buy)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Buy players aged 25–28 for the starting XI.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Top-club signings aged 25–28 became starters 37.0% of the time, vs 10.5% for players aged 20 or younger. (Page 4 Deal Success)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. Judge spending by points per €m, not by the size of the budget.",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Real Madrid won 513 league points with €190.4m net spend (1.05 points per €m spent); Man Utd won 380 with €862.0m (0.32). (Page 3 Club Efficiency)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Shortlist for this summer: Christoph Baumgartner (RB Leipzig, 27, €40m) and Adrien Truffert (Bournemouth, 25, €30m).",
+                    "textStyle": {
+                      "fontSize": "18pt",
+                      "fontWeight": "bold",
+                      "color": "#1F4E79"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "No. 1 midfielder and no. 1 defender in Player Finder for age 25–28; €70m in market value, about €74m at the 1.05x that top clubs pay at €30–60m. (Page 5 Player Finder, Page 4)",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#404040"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,55 @@
+table Dim_Competition
+	lineageTag: 20f52a24-e200-40af-b597-70017188fbce
+
+	column competition_id
+		dataType: string
+		lineageTag: 36ada206-6bb2-4d10-b988-60425d13aaf1
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: b17b5e01-866b-46c5-98c8-a4037b7631f0
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeagueTier
+		dataType: string
+		lineageTag: 9b860511-6ce4-4de0-abf5-ab93fe0df079
+		summarizeBy: none
+		sourceColumn: LeagueTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column League
+		dataType: string
+		lineageTag: 61eeb37d-47df-4ae1-a1b9-512470b279d8
+		summarizeBy: none
+		sourceColumn: League
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Competition = m
+		mode: import
+		source =
+				let
+				    Source = competitions,
+				    #"Filtered Rows" = Table.SelectRows(Source, each ([type] = "domestic_league")),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"competition_id", "name", "country_name"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"competition_id"}, Ref_League, {"competition_id"}, "Ref_League", JoinKind.LeftOuter),
+				    #"Expanded Ref_League" = Table.ExpandTableColumn(#"Merged Queries", "Ref_League", {"LeagueName", "LeagueTier"}, {"LeagueName", "LeagueTier"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded Ref_League",null,"Other",Replacer.ReplaceValue,{"LeagueTier"}),
+				    #"Added Custom" = Table.AddColumn(#"Replaced Value", "League", each if [LeagueName] = null then Text.Proper([name]) & " (" & [country_name] & ")" else [LeagueName], type text),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"name", "LeagueName"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"country_name", "Country"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

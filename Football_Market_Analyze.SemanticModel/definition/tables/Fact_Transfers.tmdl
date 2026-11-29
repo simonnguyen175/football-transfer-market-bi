@@ -1,0 +1,322 @@
+table Fact_Transfers
+	lineageTag: 3c18005d-9134-4a27-9689-335cb956e8d5
+
+	column TransferKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f986c273-745c-4d92-bf59-1049a9900acd
+		summarizeBy: none
+		sourceColumn: TransferKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01e7b2a4-1c8f-43d4-817c-0648dca6bffa
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_name
+		dataType: string
+		lineageTag: 22fcb6be-a30a-416a-9b07-dfb4d5b12229
+		summarizeBy: none
+		sourceColumn: player_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: string
+		lineageTag: 2a01489c-3a3d-4b9a-a382-a8c88c7bb13e
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeAtTransfer
+		dataType: int64
+		formatString: 0
+		lineageTag: 357814a5-1b9d-4274-bd46-346cb6180370
+		summarizeBy: none
+		sourceColumn: AgeAtTransfer
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 1d3136eb-5468-442e-9e96-63446de8aad2
+		summarizeBy: none
+		sourceColumn: AgeGroup
+		sortByColumn: AgeGroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02554e9c-85c9-45ab-a0dd-99e789ea751b
+		summarizeBy: none
+		sourceColumn: transfer_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SeasonYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 5868de42-1480-4e59-9c7f-1480f87257f4
+		summarizeBy: none
+		sourceColumn: SeasonYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransferWindow
+		dataType: string
+		lineageTag: 4f642d5d-9b3c-4f3d-9213-ad846ff1ec44
+		summarizeBy: none
+		sourceColumn: TransferWindow
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_club_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a70ec178-03cd-401f-a767-982638202ce0
+		summarizeBy: none
+		sourceColumn: from_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_club_name
+		dataType: string
+		lineageTag: a8dde526-56fa-4920-a9a1-00744e9c723a
+		summarizeBy: none
+		sourceColumn: from_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellerLeague
+		dataType: string
+		isHidden
+		lineageTag: d94e085c-d991-4e3c-9348-c0d6f9ba1d61
+		summarizeBy: none
+		sourceColumn: SellerLeague
+
+		annotation SummarizationSetBy = Automatic
+
+	column SellerTier
+		dataType: string
+		lineageTag: f795f995-3e30-41f0-a0ed-abe32bb24519
+		summarizeBy: none
+		sourceColumn: SellerTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_club_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd12626e-9d91-440c-b688-fa08043b4938
+		summarizeBy: none
+		sourceColumn: to_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_club_name
+		dataType: string
+		lineageTag: 04bd9260-555c-4af6-afa8-a23354c3de67
+		summarizeBy: none
+		sourceColumn: to_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuyerLeague
+		dataType: string
+		isHidden
+		lineageTag: 94636023-47c7-4dff-8e5d-9d491e72eed3
+		summarizeBy: none
+		sourceColumn: BuyerLeague
+
+		annotation SummarizationSetBy = Automatic
+
+	column BuyerTier
+		dataType: string
+		lineageTag: c75d53a7-0640-489c-b90f-8ece4f449676
+		summarizeBy: none
+		sourceColumn: BuyerTier
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_fee
+		dataType: int64
+		formatString: 0
+		lineageTag: 356e2eff-e03d-49b5-b27e-1bc63a7f047d
+		summarizeBy: sum
+		sourceColumn: transfer_fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_in_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 22c3423d-55ab-4cb6-8afc-a03065292f77
+		summarizeBy: sum
+		sourceColumn: market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeType
+		dataType: string
+		lineageTag: 888f0b3f-262e-4aaf-b199-16fa6d994678
+		summarizeBy: none
+		sourceColumn: FeeType
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeToValueRatio
+		dataType: double
+		lineageTag: ebfb1514-5ba3-4f6c-9de1-cedbf6755f52
+		summarizeBy: sum
+		sourceColumn: FeeToValueRatio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OutlierFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 61d0a9f1-688e-4dca-ac3e-0ce0f27e2a00
+		summarizeBy: none
+		sourceColumn: OutlierFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLoanLike
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8e29f6b2-12a2-4584-a41d-af486e6e9b37
+		summarizeBy: none
+		sourceColumn: IsLoanLike
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResaleDays
+		dataType: int64
+		formatString: 0
+		lineageTag: c4f22f22-bcea-48b9-bdc6-9cc7b0816d1e
+		summarizeBy: sum
+		sourceColumn: ResaleDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResaleDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 845c6356-b1a1-45b5-b8ea-b43106dfcd98
+		summarizeBy: none
+		sourceColumn: ResaleDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ResaleFee
+		dataType: int64
+		formatString: 0
+		lineageTag: e32e1c5c-8ca0-42c4-ab96-e184daa625e9
+		summarizeBy: sum
+		sourceColumn: ResaleFee
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResaleProfit
+		dataType: double
+		lineageTag: eb641fc8-3c06-46b1-bb86-f70bb71166a5
+		summarizeBy: sum
+		sourceColumn: ResaleProfit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FirstSeason
+		dataType: int64
+		formatString: 0
+		lineageTag: 42c93565-4df7-4e6e-b31b-67ba33d81bce
+		summarizeBy: none
+		sourceColumn: FirstSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutesShare2Y
+		dataType: double
+		lineageTag: 4f706be1-3e7b-46f6-b04b-deb0728e9f47
+		summarizeBy: sum
+		sourceColumn: MinutesShare2Y
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SuccessFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a1e45a2b-8124-42f1-afe4-a9b7978ac646
+		summarizeBy: none
+		sourceColumn: SuccessFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroupOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c52a5190-ea07-4e89-99ba-c6eff6364c89
+		summarizeBy: none
+		sourceColumn: AgeGroupOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeBand
+		dataType: string
+		lineageTag: 30e9a9b8-2658-4a19-bb50-69570f076c80
+		summarizeBy: none
+		sourceColumn: FeeBand
+		sortByColumn: FeeBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeBandOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 227fe175-940d-4426-9f79-1fca30dda5d1
+		summarizeBy: none
+		sourceColumn: FeeBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Transfers = m
+		mode: import
+		source =
+				let
+				    Source = Transfers_Clean,
+				    #"Merged Queries" = Table.NestedJoin(Source, {"TransferKey"}, Transfer_Resale, {"TransferKey"}, "Transfer_Resale", JoinKind.LeftOuter),
+				    #"Expanded Transfer_Resale" = Table.ExpandTableColumn(#"Merged Queries", "Transfer_Resale", {"ResaleDays", "ResaleDate", "ResaleFee", "ResaleProfit"}, {"ResaleDays", "ResaleDate", "ResaleFee", "ResaleProfit"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded Transfer_Resale", {"TransferKey"}, Transfer_Success, {"TransferKey"}, "Transfer_Success", JoinKind.LeftOuter),
+				    #"Expanded Transfer_Success" = Table.ExpandTableColumn(#"Merged Queries1", "Transfer_Success", {"FirstSeason", "MinutesShare2Y", "SuccessFlag"}, {"FirstSeason", "MinutesShare2Y", "SuccessFlag"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Transfer_Success",{{"transfer_date", type date}, {"ResaleDate", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

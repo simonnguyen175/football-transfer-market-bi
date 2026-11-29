@@ -1,0 +1,39 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		fastCombine
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["transfers","players","player_valuations","games","competitions","clubs","club_games","appearances","Ref_League","Ref_TopClub","ClubSeasonLeague","Transfers_Base","Loan_Keys","Transfers_Clean","Fact_ClubSeason","Fact_Appearances","Fact_Valuations","Resale_Candidates","Transfer_Resale","Transfer_Success","Fact_Transfers","Club_From","Club_To","Dim_Club","Player_LastSeason","Dim_Player","Dim_Competition"]
+
+ref table transfers
+ref table players
+ref table player_valuations
+ref table games
+ref table competitions
+ref table clubs
+ref table club_games
+ref table appearances
+ref table Ref_League
+ref table ClubSeasonLeague
+ref table Fact_Transfers
+ref table Fact_Appearances
+ref table Fact_ClubSeason
+ref table Fact_Valuations
+ref table Dim_Date
+ref table Dim_Season
+ref table Dim_Club
+ref table Dim_Player
+ref table Dim_Competition
+ref table _Measures
+
+ref cultureInfo en-US
+

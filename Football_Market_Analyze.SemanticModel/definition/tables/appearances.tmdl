@@ -1,0 +1,131 @@
+table appearances
+	lineageTag: 8aa979db-1f62-4d5d-b435-8c87166283ac
+
+	column appearance_id
+		dataType: string
+		lineageTag: 78b4d191-11e3-486a-9b9f-f918697e5768
+		summarizeBy: none
+		sourceColumn: appearance_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column game_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1261f583-dacf-4bf7-92cb-f35ac77afd67
+		summarizeBy: sum
+		sourceColumn: game_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: be3100c0-c270-4c95-a966-175b5cb9ff39
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0645a5e7-e2ea-411c-bb0f-7ec9f0a1dab6
+		summarizeBy: sum
+		sourceColumn: player_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_current_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 26326f9b-f0b8-4471-afc2-dfa6628d3518
+		summarizeBy: sum
+		sourceColumn: player_current_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6f4fdf52-9367-4155-8da1-1e0e36907d00
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column player_name
+		dataType: string
+		lineageTag: 1b407edc-21ee-435a-a509-31be4a8edada
+		summarizeBy: none
+		sourceColumn: player_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		lineageTag: e30cc703-dce0-4f5f-8ee3-bf4c0bc893be
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column yellow_cards
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ed557b-2712-4a99-a149-ae25c729359e
+		summarizeBy: sum
+		sourceColumn: yellow_cards
+
+		annotation SummarizationSetBy = Automatic
+
+	column red_cards
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e685326-736b-4b31-a4dd-2e0349e9d890
+		summarizeBy: sum
+		sourceColumn: red_cards
+
+		annotation SummarizationSetBy = Automatic
+
+	column goals
+		dataType: int64
+		formatString: 0
+		lineageTag: a0b139da-5563-411c-ab05-71688d9e6394
+		summarizeBy: sum
+		sourceColumn: goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column assists
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a482924-bc9d-41fa-a098-b85dda5ddf39
+		summarizeBy: sum
+		sourceColumn: assists
+
+		annotation SummarizationSetBy = Automatic
+
+	column minutes_played
+		dataType: int64
+		formatString: 0
+		lineageTag: f1a557b0-081b-4c20-bc99-8ddbd63d59df
+		summarizeBy: sum
+		sourceColumn: minutes_played
+
+		annotation SummarizationSetBy = Automatic
+
+	partition appearances = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\appearances.csv"),[Delimiter=",", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"appearance_id", type text}, {"game_id", Int64.Type}, {"player_id", Int64.Type}, {"player_club_id", Int64.Type}, {"player_current_club_id", Int64.Type}, {"date", type date}, {"player_name", type text}, {"competition_id", type text}, {"yellow_cards", Int64.Type}, {"red_cards", Int64.Type}, {"goals", Int64.Type}, {"assists", Int64.Type}, {"minutes_played", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

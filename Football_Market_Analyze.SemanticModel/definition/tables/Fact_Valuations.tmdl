@@ -1,0 +1,79 @@
+table Fact_Valuations
+	lineageTag: e9857a2e-6757-42ba-a24a-db40d8d0223e
+
+	column player_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 458e83fb-22ad-480b-b058-088157e04c74
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 55ad23fd-9fac-43ba-8ee9-c23f29eb0063
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MarketValue
+		dataType: int64
+		formatString: 0
+		lineageTag: 7676cb09-f710-4740-98bb-d6f640278434
+		summarizeBy: sum
+		sourceColumn: MarketValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8460563d-1925-4b83-93d3-8a85a086eabd
+		summarizeBy: none
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		lineageTag: 2c1c9160-1a51-4141-8ddc-0f276018f53d
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 38add56b-b920-43e1-acd5-7399b74961dd
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Valuations = m
+		mode: import
+		source =
+				let
+				    Source = player_valuations,
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"date", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type", each [date] >= #date(2015, 1, 1) and [date] <= #date(2026, 11, 22)),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows", {"player_id"}, players, {"player_id"}, "players", JoinKind.LeftOuter),
+				    #"Expanded players" = Table.ExpandTableColumn(#"Merged Queries", "players", {"date_of_birth"}, {"date_of_birth"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Expanded players",{{"date_of_birth", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Age", each Number.RoundDown(Duration.Days([date] - [date_of_birth]) / 365.25), Int64.Type),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"date_of_birth", "current_club_name"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"market_value_in_eur", "MarketValue"}, {"current_club_id", "club_id"}, {"player_club_domestic_competition_id", "competition_id"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

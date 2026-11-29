@@ -1,0 +1,55 @@
+table Dim_Club
+	lineageTag: 1a18f117-4a82-48fb-88a1-f10d8a6491f6
+
+	column club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 19fc2b33-8899-402b-b4bb-f58129dab5a9
+		summarizeBy: none
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClubName
+		dataType: string
+		lineageTag: 4537797c-c362-4b80-a81b-cff19d05682a
+		summarizeBy: none
+		sourceColumn: ClubName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentLeague
+		dataType: string
+		lineageTag: be27afa3-992d-47df-ab57-165eaec53207
+		summarizeBy: none
+		sourceColumn: CurrentLeague
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClubGroup
+		dataType: string
+		lineageTag: 594d625e-d5a8-4b4b-b7bd-673c096b5e13
+		summarizeBy: none
+		sourceColumn: ClubGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Club = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({Club_From, Club_To}),
+				    #"Removed Duplicates" = Table.Distinct(Source, {"club_id"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Duplicates", {"club_id"}, clubs, {"club_id"}, "clubs", JoinKind.LeftOuter),
+				    #"Expanded clubs" = Table.ExpandTableColumn(#"Merged Queries", "clubs", {"domestic_competition_id"}, {"CurrentLeague"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Expanded clubs", {"club_id"}, Ref_TopClub, {"club_id"}, "Ref_TopClub", JoinKind.LeftOuter),
+				    #"Expanded Ref_TopClub" = Table.ExpandTableColumn(#"Merged Queries1", "Ref_TopClub", {"club_id"}, {"Ref_TopClub.club_id"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Expanded Ref_TopClub", "ClubGroup", each if [Ref_TopClub.club_id] = null then "Other" else "Top club", type text),
+				    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"Ref_TopClub.club_id"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,137 @@
+table Fact_Appearances
+	lineageTag: 7c8b29df-8a9a-4a93-99fe-9406ae380b85
+
+	column player_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 20e1b108-b728-4b8b-ab2f-78ff599f70d1
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 05187839-f2c9-43a8-82b1-d7a057a33ac6
+		summarizeBy: none
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81a002e7-0032-402d-88b7-908f5a289182
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column Apps
+		dataType: int64
+		formatString: 0
+		lineageTag: e488b518-e7cb-4666-9300-db11794c4b1b
+		summarizeBy: sum
+		sourceColumn: Apps
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f89dbc7-99bb-4829-94ab-e7c68ef33ed8
+		summarizeBy: sum
+		sourceColumn: Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Goals
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e644f3c-1cb4-4d1a-93da-6e45ae596d4d
+		summarizeBy: sum
+		sourceColumn: Goals
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assists
+		dataType: int64
+		formatString: 0
+		lineageTag: df56f24a-f483-4ca5-aea0-00bdc959d5cb
+		summarizeBy: sum
+		sourceColumn: Assists
+
+		annotation SummarizationSetBy = Automatic
+
+	column YellowCards
+		dataType: int64
+		formatString: 0
+		lineageTag: 98b3de32-0093-4a3a-86f1-71f811a6625d
+		summarizeBy: sum
+		sourceColumn: YellowCards
+
+		annotation SummarizationSetBy = Automatic
+
+	column RedCards
+		dataType: int64
+		formatString: 0
+		lineageTag: c857d384-f5c8-4ea0-b62e-0e1e5ab2702d
+		summarizeBy: sum
+		sourceColumn: RedCards
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		isHidden
+		lineageTag: 59bf4b5b-58ba-4cd5-8696-6ef8385bc56c
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClubMatches
+		dataType: int64
+		formatString: 0
+		lineageTag: b92f5f89-b191-4f39-bd41-b4b385a2cfd1
+		summarizeBy: sum
+		sourceColumn: ClubMatches
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutesShare
+		dataType: double
+		lineageTag: aa7a58db-2ad1-423d-815a-4294b6bfc0a9
+		summarizeBy: sum
+		sourceColumn: MinutesShare
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Appearances = m
+		mode: import
+		source =
+				let
+				    Source = appearances,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"game_id", "player_id", "player_club_id", "minutes_played", "goals", "assists", "yellow_cards", "red_cards"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"game_id"}, games, {"game_id"}, "games", JoinKind.Inner),
+				    #"Expanded games" = Table.ExpandTableColumn(#"Merged Queries", "games", {"season", "competition_type"}, {"season", "competition_type"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded games", each ([competition_type] = "domestic_league")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"competition_type"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Columns", {"player_id", "player_club_id", "season"}, {{"Apps", each Table.RowCount(_), Int64.Type}, {"Minutes", each List.Sum([minutes_played]), Int64.Type}, {"Goals", each List.Sum([goals]), Int64.Type}, {"Assists", each List.Sum([assists]), Int64.Type}, {"YellowCards", each List.Sum([yellow_cards]), Int64.Type}, {"RedCards", each List.Sum([red_cards]), Int64.Type}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Grouped Rows",{{"player_club_id", "club_id"}}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Renamed Columns", {"club_id", "season"}, Fact_ClubSeason, {"club_id", "season"}, "Fact_ClubSeason", JoinKind.LeftOuter),
+				    #"Expanded Fact_ClubSeason" = Table.ExpandTableColumn(#"Merged Queries1", "Fact_ClubSeason", {"competition_id", "Matches"}, {"competition_id", "ClubMatches"}),
+				    #"Added Custom" = Table.AddColumn(#"Expanded Fact_ClubSeason", "MinutesShare", each [Minutes] / ([ClubMatches] * 90), type number)
+				in
+				    #"Added Custom"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

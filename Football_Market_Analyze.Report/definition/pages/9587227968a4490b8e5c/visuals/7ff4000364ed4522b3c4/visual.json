@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7ff4000364ed4522b3c4",
+  "position": {
+    "x": 40,
+    "y": 510,
+    "z": 8000,
+    "height": 110,
+    "width": 300,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Player"
+                    }
+                  },
+                  "Property": "ContractMonthsLeft"
+                }
+              },
+              "queryRef": "Dim_Player.ContractMonthsLeft",
+              "nativeQueryRef": "ContractMonthsLeft",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "417fb82ba819251a6412",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Player"
+              }
+            },
+            "Property": "ContractMonthsLeft"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+table transfers
+	lineageTag: 45f23acb-2c1a-416a-90a6-1446090226ba
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: aa427953-6c0e-4ca7-917f-2e2fe38caf9e
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 04ca0929-abf7-4fa5-ad9c-032c124ace53
+		summarizeBy: none
+		sourceColumn: transfer_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column transfer_season
+		dataType: string
+		lineageTag: 4d6b7f88-76c3-4b90-9bf7-c685b89ab194
+		summarizeBy: none
+		sourceColumn: transfer_season
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a28c6872-daf0-43bf-8b31-5063054932c3
+		summarizeBy: sum
+		sourceColumn: from_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f3987bb-dd2c-4070-8d94-3467091831f2
+		summarizeBy: sum
+		sourceColumn: to_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column from_club_name
+		dataType: string
+		lineageTag: ed234533-1ff5-4613-8f73-01b7333571d1
+		summarizeBy: none
+		sourceColumn: from_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_club_name
+		dataType: string
+		lineageTag: 7eddf672-7222-4138-a9c7-fb36b974b0c5
+		summarizeBy: none
+		sourceColumn: to_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfer_fee
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a0acee2-5728-43ed-a6a1-5e33cab3a8ba
+		summarizeBy: sum
+		sourceColumn: transfer_fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column market_value_in_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 968e5e76-3160-474d-a02d-97892fcdf203
+		summarizeBy: sum
+		sourceColumn: market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_name
+		dataType: string
+		lineageTag: d37e0120-fbcc-44ef-bfd6-00543db43b3e
+		summarizeBy: none
+		sourceColumn: player_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transfers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\transfers.csv"),[Delimiter=",", Columns=10, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", Int64.Type}, {"transfer_date", type date}, {"transfer_season", type text}, {"from_club_id", Int64.Type}, {"to_club_id", Int64.Type}, {"from_club_name", type text}, {"to_club_name", type text}, {"transfer_fee", Int64.Type}, {"market_value_in_eur", Int64.Type}, {"player_name", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

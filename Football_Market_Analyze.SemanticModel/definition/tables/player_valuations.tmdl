@@ -1,0 +1,69 @@
+table player_valuations
+	lineageTag: a29db6b4-eaae-43a5-b29a-eb4394c378e0
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 05c46feb-4804-48bd-ac4f-8089c2e5ee28
+		summarizeBy: sum
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3e44daa-161b-4e2f-beb8-003fa14c161e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column market_value_in_eur
+		dataType: int64
+		formatString: 0
+		lineageTag: 61da7130-5d51-4085-8195-f0b58cbdc1d1
+		summarizeBy: sum
+		sourceColumn: market_value_in_eur
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_name
+		dataType: string
+		lineageTag: bfb80ee3-c8b7-47c2-b73d-83c7ca67f53b
+		summarizeBy: none
+		sourceColumn: current_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee3fbe7-7562-42f2-8422-bae949b514f0
+		summarizeBy: sum
+		sourceColumn: current_club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column player_club_domestic_competition_id
+		dataType: string
+		lineageTag: a574a261-a0d3-474e-99b3-b2512a952f1d
+		summarizeBy: none
+		sourceColumn: player_club_domestic_competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition player_valuations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\player_valuations.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"player_id", Int64.Type}, {"date", type date}, {"market_value_in_eur", Int64.Type}, {"current_club_name", type text}, {"current_club_id", Int64.Type}, {"player_club_domestic_competition_id", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+

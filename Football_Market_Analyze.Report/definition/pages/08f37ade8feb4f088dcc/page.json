@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "08f37ade8feb4f088dcc",
+  "displayName": "2. Where and When to Buy",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "c8be48b4919a4abf9901",
+      "target": "722159209aa34ab59995",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8be48b4919a4abf9901",
+      "target": "7ab6ab9dc23f42afbfe5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8be48b4919a4abf9901",
+      "target": "cea8f34c9e574473b833",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c8be48b4919a4abf9901",
+      "target": "e5d4f7006f414720b461",
+      "type": "NoFilter"
+    }
+  ],
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "35d90d8e05854d4d864e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Club"
+              }
+            },
+            "Property": "ClubGroup"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dim_Club",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "ClubGroup"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Top club'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

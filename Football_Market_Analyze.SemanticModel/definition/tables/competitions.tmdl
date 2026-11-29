@@ -1,0 +1,105 @@
+table competitions
+	lineageTag: 2b22232e-8384-420f-b1df-a04440c7b567
+
+	column competition_id
+		dataType: string
+		lineageTag: bc266a9c-2a8a-499a-900d-8e10e62a89fe
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_code
+		dataType: string
+		lineageTag: e2b7fcb4-158b-4696-a44b-ed003840148c
+		summarizeBy: none
+		sourceColumn: competition_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 8999c609-ef24-4654-a5cf-b1718d912631
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_type
+		dataType: string
+		lineageTag: 7aabda4a-7ac7-481b-b4ee-bcb84ac65022
+		summarizeBy: none
+		sourceColumn: sub_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column type
+		dataType: string
+		lineageTag: 18c9c9c7-c74f-49ed-97e2-094091d84d61
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 81ae48d5-6ae3-458d-ba16-97909a3a0aa1
+		summarizeBy: sum
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: f1571ee3-5546-4032-bcb9-ba8219b32a42
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column domestic_league_code
+		dataType: string
+		lineageTag: b4014aaf-1a62-4e82-b897-4d323f346150
+		summarizeBy: none
+		sourceColumn: domestic_league_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column confederation
+		dataType: string
+		lineageTag: 18b04a42-2bf2-401c-8654-f10034ba7c15
+		summarizeBy: none
+		sourceColumn: confederation
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_clubs
+		dataType: int64
+		formatString: 0
+		lineageTag: 94bd0289-5f49-4e5b-8fc1-c7191b95f6c1
+		summarizeBy: sum
+		sourceColumn: total_clubs
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 9f0f426e-3f44-4ecc-bf01-fc1ee179ae48
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition competitions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\competitions.csv"),[Delimiter=",", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"competition_id", type text}, {"competition_code", type text}, {"name", type text}, {"sub_type", type text}, {"type", type text}, {"country_id", Int64.Type}, {"country_name", type text}, {"domestic_league_code", type text}, {"confederation", type text}, {"total_clubs", Int64.Type}, {"url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+

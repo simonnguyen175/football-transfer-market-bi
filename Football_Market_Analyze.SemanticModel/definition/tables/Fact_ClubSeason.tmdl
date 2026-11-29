@@ -1,0 +1,126 @@
+table Fact_ClubSeason
+	lineageTag: 3f55cac3-cedd-4c69-b3b4-d7c935be04e7
+
+	column club_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4507cb29-a2e1-4908-81c8-7c7d8a3decce
+		summarizeBy: none
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c7b56529-ed85-4c68-badd-a954b362337c
+		summarizeBy: none
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		isHidden
+		lineageTag: 17f35cd0-8b94-431b-8fb8-267b1e271ad5
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Matches
+		dataType: int64
+		formatString: 0
+		lineageTag: ee9a3f87-69fe-411d-aa3a-e844c5a632e9
+		summarizeBy: sum
+		sourceColumn: Matches
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wins
+		dataType: int64
+		formatString: 0
+		lineageTag: c99b55d0-c2bf-43da-9f21-1441e16cd1f9
+		summarizeBy: sum
+		sourceColumn: Wins
+
+		annotation SummarizationSetBy = Automatic
+
+	column Draws
+		dataType: int64
+		formatString: 0
+		lineageTag: 14824030-f73c-4358-981d-97a5cb4d88de
+		summarizeBy: sum
+		sourceColumn: Draws
+
+		annotation SummarizationSetBy = Automatic
+
+	column GoalsFor
+		dataType: int64
+		formatString: 0
+		lineageTag: 429cef32-02cb-4bda-87a6-e9ea825d0974
+		summarizeBy: sum
+		sourceColumn: GoalsFor
+
+		annotation SummarizationSetBy = Automatic
+
+	column GoalsAgainst
+		dataType: int64
+		formatString: 0
+		lineageTag: b604916c-2fca-46f5-abea-7a9f4d3763fa
+		summarizeBy: sum
+		sourceColumn: GoalsAgainst
+
+		annotation SummarizationSetBy = Automatic
+
+	column Points
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ccd669e-d0f4-4a5d-805a-94fe0e3536f5
+		summarizeBy: sum
+		sourceColumn: Points
+
+		annotation SummarizationSetBy = Automatic
+
+	column Losses
+		dataType: int64
+		formatString: 0
+		lineageTag: b497d6e8-5c9a-4e5a-9b46-d731e38aa16f
+		summarizeBy: sum
+		sourceColumn: Losses
+
+		annotation SummarizationSetBy = Automatic
+
+	column GoalDiff
+		dataType: int64
+		formatString: 0
+		lineageTag: 51027f9c-cb2f-4ed2-a425-84bdda5508de
+		summarizeBy: sum
+		sourceColumn: GoalDiff
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_ClubSeason = m
+		mode: import
+		source =
+				let
+				    Source = club_games,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"game_id", "club_id", "own_goals", "opponent_goals", "is_win"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"game_id"}, games, {"game_id"}, "games", JoinKind.Inner),
+				    #"Expanded games" = Table.ExpandTableColumn(#"Merged Queries", "games", {"season", "competition_id", "competition_type"}, {"season", "competition_id", "competition_type"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded games", each ([competition_type] = "domestic_league")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"competition_type"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Removed Columns", "IsDraw", each if [own_goals] = [opponent_goals] then 1 else 0, Int64.Type),
+				    #"Grouped Rows" = Table.Group(#"Added Conditional Column", {"club_id", "season", "competition_id"}, {{"Matches", each Table.RowCount(_), Int64.Type}, {"Wins", each List.Sum([is_win]), Int64.Type}, {"Draws", each List.Sum([IsDraw]), Int64.Type}, {"GoalsFor", each List.Sum([own_goals]), Int64.Type}, {"GoalsAgainst", each List.Sum([opponent_goals]), Int64.Type}}),
+				    #"Added Custom" = Table.AddColumn(#"Grouped Rows", "Points", each [Wins] * 3 + [Draws], Int64.Type),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Losses", each [Matches] - [Wins] - [Draws], Int64.Type),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "GoalDiff", each [GoalsFor] - [GoalsAgainst], Int64.Type)
+				in
+				    #"Added Custom2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

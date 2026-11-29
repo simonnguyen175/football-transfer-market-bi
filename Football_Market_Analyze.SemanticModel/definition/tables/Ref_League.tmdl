@@ -1,0 +1,48 @@
+table Ref_League
+	lineageTag: b96c9c9f-881f-441e-b7e8-a49b0c05d449
+
+	column competition_id
+		dataType: string
+		lineageTag: 75b1b350-13ab-42b8-85d3-7efa3ce73e50
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeagueName
+		dataType: string
+		lineageTag: 59f2e762-dc75-478e-ac5b-7ae8320847b7
+		summarizeBy: none
+		sourceColumn: LeagueName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 62f27ecd-15cf-4d9b-b10f-2389100ce654
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeagueTier
+		dataType: string
+		lineageTag: 79d96a9f-cb00-4e76-a9ef-b4ea1b298cc0
+		summarizeBy: none
+		sourceColumn: LeagueTier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ref_League = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZLBboMwDEB/BXHuZYd9wGgp6oo6ROCEeojAohYhRA6Z1H/rrT+2JNBWTPRmmffs2KaqwiT6CDdhRtAjUJACbw3YRCxbwWVjo2JQwWd43lRhzBya8hRbbgOmOMoFcCgcwIAQgi8bHUYurgsidUBkZANaTFUSoJ7LJbXPfSO0TwlctCcua1gg2c+M8CAbaDQtF26MV8hACJTtYyLnnHz3mKDBX9ToCp5gvAC5SfW6E8XO+TYKhV1PRsNrRRGIFk2/7u2OfhVG2erToDuQPaduHc9Lh+dGa+QyeF5jMqf0ulj4VbH7TU28W9L9Rh1eYV0oj94oO7LXW2k2fXgjJ/lzqjnt75MQQP1GYVuv1MM4or48uukLqjk9/2b/1fMf", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [competition_id = _t, LeagueName = _t, Country = _t, LeagueTier = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"competition_id", type text}, {"LeagueName", type text}, {"Country", type text}, {"LeagueTier", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

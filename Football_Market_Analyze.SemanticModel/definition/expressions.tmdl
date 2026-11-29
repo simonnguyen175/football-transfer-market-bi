@@ -1,0 +1,200 @@
+expression Transfers_Base =
+		let
+		    Source = transfers,
+		    #"Inserted First Characters" = Table.AddColumn(Source, "First Characters", each Text.Start([transfer_season], 2), type text),
+		    #"Renamed Columns" = Table.RenameColumns(#"Inserted First Characters",{{"First Characters", "SeasonYear"}}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Renamed Columns",{{"SeasonYear", Int64.Type}}),
+		    #"Added to Column" = Table.TransformColumns(#"Changed Type", {{"SeasonYear", each _ + 2000, Int64.Type}}),
+		    #"Filtered Rows" = Table.SelectRows(#"Added to Column", each [SeasonYear] >= 2015 and [SeasonYear] <= 2025),
+		    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [transfer_date] <= #date(2026, 11, 22)),
+		    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each [to_club_name] <> "Without Club" and [to_club_name] <> "Retired" and [to_club_name] <> "Unknown"),
+		    #"Added Conditional Column" = Table.AddColumn(#"Filtered Rows2", "FeeType", each if [transfer_fee] = null then "Undisclosed" else if [transfer_fee] = 0 then "Free" else "Paid", type text),
+		    #"Inserted Month" = Table.AddColumn(#"Added Conditional Column", "Month", each Date.Month([transfer_date]), Int64.Type),
+		    #"Added Conditional Column1" = Table.AddColumn(#"Inserted Month", "TransferWindow", each if [Month] <= 2 then "Winter" else if [Month] = 12 then "Winter" else if [Month] <= 5 then "Other" else if [Month] <= 9 then "Summer" else "Other", type text),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column1",{"Month"}),
+		    #"Added Custom" = Table.AddColumn(#"Removed Columns", "FeeToValueRatio", each if [FeeType] = "Paid" and [market_value_in_eur] <> null and [market_value_in_eur] > 0 then [transfer_fee] / [market_value_in_eur] else null, type number),
+		    #"Added Conditional Column2" = Table.AddColumn(#"Added Custom", "OutlierFlag", each if [FeeType] <> "Paid" then false else if [transfer_fee] >= 50000000 then true else false, type logical),
+		    #"Added Index" = Table.AddIndexColumn(#"Added Conditional Column2", "Index", 1, 1, Int64.Type),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Added Index",{{"Index", "TransferKey"}})
+		in
+		    #"Renamed Columns1"
+	lineageTag: d9119d80-f71b-4cd7-82b5-a017d2f40776
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Loan_Keys =
+		let
+		    Source = Transfers_Base,
+		    #"Filtered Rows" = Table.SelectRows(Source, each [transfer_fee] = 0),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"TransferKey", "player_id", "from_club_id", "to_club_id", "transfer_date"}),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"player_id", "to_club_id", "from_club_id"}, Transfers_Base, {"player_id", "from_club_id", "to_club_id"}, "Transfers_Base", JoinKind.Inner),
+		    #"Expanded Transfers_Base" = Table.ExpandTableColumn(#"Merged Queries", "Transfers_Base", {"TransferKey", "transfer_date", "transfer_fee"}, {"Transfers_Base.TransferKey", "Transfers_Base.transfer_date", "Transfers_Base.transfer_fee"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Expanded Transfers_Base",{{"Transfers_Base.TransferKey", "ReturnKey"}, {"Transfers_Base.transfer_date", "ReturnDate"}, {"Transfers_Base.transfer_fee", "ReturnFee"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Gap", each Duration.Days([ReturnDate] - [transfer_date]), Int64.Type),
+		    #"Filtered Rows1" = Table.SelectRows(#"Added Custom", each [Gap] >= 1 and [Gap] <= 400),
+		    #"Added Conditional Column" = Table.AddColumn(#"Filtered Rows1", "ReturnLoanKey", each if [ReturnFee] = null then [ReturnKey] else if [ReturnFee] = 0 then [ReturnKey] else null, Int64.Type),
+		    #"Removed Other Columns1" = Table.SelectColumns(#"Added Conditional Column",{"TransferKey", "ReturnLoanKey"}),
+		    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Removed Other Columns1", {}, "Attribute", "Value"),
+		    #"Removed Columns" = Table.RemoveColumns(#"Unpivoted Columns",{"Attribute"}),
+		    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns",{{"Value", "TransferKey"}}),
+		    #"Removed Duplicates" = Table.Distinct(#"Renamed Columns1", {"TransferKey"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Removed Duplicates",{{"TransferKey", Int64.Type}})
+		in
+		    #"Changed Type"
+	lineageTag: 8d412822-cc6a-47a4-862e-a347e2526fc7
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Transfers_Clean =
+		let
+		    Source = Transfers_Base,
+		    #"Merged Queries" = Table.NestedJoin(Source, {"TransferKey"}, Loan_Keys, {"TransferKey"}, "Loan_Keys", JoinKind.LeftOuter),
+		    #"Expanded Loan_Keys" = Table.ExpandTableColumn(#"Merged Queries", "Loan_Keys", {"TransferKey"}, {"Loan_Keys.TransferKey"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Expanded Loan_Keys",{{"Loan_Keys.TransferKey", "LoanKey"}}),
+		    #"Added Conditional Column" = Table.AddColumn(#"Renamed Columns", "IsLoanLike", each if [LoanKey] = null then false else true, type logical),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Conditional Column",{"LoanKey"}),
+		    #"Inserted Subtraction" = Table.AddColumn(#"Removed Columns", "PrevSeason", each [SeasonYear] - 1, Int64.Type),
+		    #"Added Conditional Column1" = Table.AddColumn(#"Inserted Subtraction", "SellerSeason", each if [TransferWindow] = "Winter" then [SeasonYear] else [PrevSeason], Int64.Type),
+		    #"Removed Columns1" = Table.RemoveColumns(#"Added Conditional Column1",{"PrevSeason"}),
+		    #"Merged Queries1" = Table.NestedJoin(#"Removed Columns1", {"to_club_id", "SeasonYear"}, ClubSeasonLeague, {"club_id", "season"}, "ClubSeasonLeague", JoinKind.LeftOuter),
+		    #"Expanded ClubSeasonLeague" = Table.ExpandTableColumn(#"Merged Queries1", "ClubSeasonLeague", {"competition_id"}, {"BuyerLeague"}),
+		    #"Merged Queries2" = Table.NestedJoin(#"Expanded ClubSeasonLeague", {"from_club_id", "SellerSeason"}, ClubSeasonLeague, {"club_id", "season"}, "ClubSeasonLeague", JoinKind.LeftOuter),
+		    #"Expanded ClubSeasonLeague1" = Table.ExpandTableColumn(#"Merged Queries2", "ClubSeasonLeague", {"competition_id"}, {"SellerLeague"}),
+		    #"Merged Queries3" = Table.NestedJoin(#"Expanded ClubSeasonLeague1", {"BuyerLeague"}, Ref_League, {"competition_id"}, "Ref_League", JoinKind.LeftOuter),
+		    #"Expanded Ref_League" = Table.ExpandTableColumn(#"Merged Queries3", "Ref_League", {"LeagueTier"}, {"BuyerTier"}),
+		    #"Merged Queries4" = Table.NestedJoin(#"Expanded Ref_League", {"SellerLeague"}, Ref_League, {"competition_id"}, "Ref_League", JoinKind.LeftOuter),
+		    #"Expanded Ref_League1" = Table.ExpandTableColumn(#"Merged Queries4", "Ref_League", {"LeagueTier"}, {"SellerTier"}),
+		    #"Replaced Value" = Table.ReplaceValue(#"Expanded Ref_League1",null,"Other",Replacer.ReplaceValue,{"BuyerTier", "SellerTier"}),
+		    #"Merged Queries5" = Table.NestedJoin(#"Replaced Value", {"player_id"}, players, {"player_id"}, "players", JoinKind.LeftOuter),
+		    #"Expanded players" = Table.ExpandTableColumn(#"Merged Queries5", "players", {"date_of_birth", "position"}, {"date_of_birth", "position"}),
+		    #"Changed Type" = Table.TransformColumnTypes(#"Expanded players",{{"date_of_birth", type date}}),
+		    #"Added Custom" = Table.AddColumn(#"Changed Type", "AgeAtTransfer", each Number.RoundDown(Duration.Days([transfer_date] - [date_of_birth]) / 365.25), Int64.Type),
+		    #"Added Conditional Column2" = Table.AddColumn(#"Added Custom", "AgeGroup", each if [AgeAtTransfer] = null then "Unknown" else if [AgeAtTransfer] <= 20 then "≤ 20" else if [AgeAtTransfer] <= 24 then "21–24" else if [AgeAtTransfer] <= 28 then "25–28" else "≥ 29", type text),
+		    #"Added Conditional Column3" = Table.AddColumn(#"Added Conditional Column2", "AgeGroupOrder", each if [AgeGroup] = "≤ 20" then 1 else if [AgeGroup] = "21–24" then 2 else if [AgeGroup] = "25–28" then 3 else if [AgeGroup] = "≥ 29" then 4 else 5, Int64.Type),
+		    #"Added Conditional Column4" = Table.AddColumn(#"Added Conditional Column3", "FeeBand", each if [FeeType] <> "Paid" then "Free / undisclosed" else if [transfer_fee] < 10000000 then "< €10m" else if [transfer_fee] < 30000000 then "€10–30m" else if [transfer_fee] < 60000000 then "€30–60m" else if [transfer_fee] < 100000000 then "€60–100m" else "≥ €100m", type text),
+		    #"Added Conditional Column5" = Table.AddColumn(#"Added Conditional Column4", "FeeBandOrder", each if [FeeBand] = "< €10m" then 1 else if [FeeBand] = "€10–30m" then 2 else if [FeeBand] = "€30–60m" then 3 else if [FeeBand] = "€60–100m" then 4 else if [FeeBand] = "≥ €100m" then 5 else 6, Int64.Type),
+		    #"Replaced Value1" = Table.ReplaceValue(#"Added Conditional Column5","Missing","Unknown",Replacer.ReplaceValue,{"position"}),
+		    #"Removed Columns2" = Table.RemoveColumns(#"Replaced Value1",{"transfer_season", "SellerSeason", "date_of_birth"})
+		in
+		    #"Removed Columns2"
+	lineageTag: 01b7c6a0-c810-4f2e-81e9-bee5d5a20c74
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Resale_Candidates =
+		let
+		    Source = Transfers_Clean,
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([FeeType] = "Paid")),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"TransferKey", "player_id", "to_club_id", "transfer_date", "transfer_fee"}),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"player_id", "to_club_id"}, Transfers_Clean, {"player_id", "from_club_id"}, "Transfers_Clean", JoinKind.Inner),
+		    #"Expanded Transfers_Clean" = Table.ExpandTableColumn(#"Merged Queries", "Transfers_Clean", {"transfer_date", "transfer_fee", "IsLoanLike"}, {"Transfers_Clean.transfer_date", "Transfers_Clean.transfer_fee", "Transfers_Clean.IsLoanLike"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Expanded Transfers_Clean",{{"Transfers_Clean.transfer_date", "SaleDate"}, {"Transfers_Clean.transfer_fee", "SaleFee"}, {"Transfers_Clean.IsLoanLike", "SaleIsLoan"}}),
+		    #"Filtered Rows1" = Table.SelectRows(#"Renamed Columns", each ([SaleIsLoan] = false)),
+		    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "DaysHeld", each Duration.Days([SaleDate] - [transfer_date]), Int64.Type),
+		    #"Filtered Rows2" = Table.SelectRows(#"Added Custom", each [DaysHeld] > 0)
+		in
+		    #"Filtered Rows2"
+	lineageTag: 383b6854-e900-4798-b934-b387a0488584
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Transfer_Resale =
+		let
+		    Source = Resale_Candidates,
+		    #"Grouped Rows" = Table.Group(Source, {"TransferKey"}, {{"ResaleDays", each List.Min([DaysHeld]), Int64.Type}}),
+		    #"Merged Queries" = Table.NestedJoin(#"Grouped Rows", {"TransferKey", "ResaleDays"}, Resale_Candidates, {"TransferKey", "DaysHeld"}, "Resale_Candidates", JoinKind.Inner),
+		    #"Expanded Resale_Candidates" = Table.ExpandTableColumn(#"Merged Queries", "Resale_Candidates", {"SaleDate", "SaleFee", "transfer_fee"}, {"SaleDate", "SaleFee", "transfer_fee"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Expanded Resale_Candidates",{{"SaleDate", "ResaleDate"}, {"SaleFee", "ResaleFee"}}),
+		    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "ResaleProfit", each if [ResaleFee] <> null and [ResaleFee] > 0 then [ResaleFee] - [transfer_fee] else null, type number),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom",{"transfer_fee"})
+		in
+		    #"Removed Columns"
+	lineageTag: 570872fa-0562-446c-9480-122b47dfd8cf
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Transfer_Success =
+		let
+		    Source = Transfers_Clean,
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([BuyerTier] <> "Other")),
+		    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each ([IsLoanLike] = false)),
+		    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "FirstSeason", each if Date.Month([transfer_date]) >= 10 then Date.Year([transfer_date]) + 1 else Date.Year([transfer_date]), Int64.Type),
+		    #"Filtered Rows2" = Table.SelectRows(#"Added Custom", each [FirstSeason] <= 2024),
+		    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows2",{"TransferKey", "player_id", "to_club_id", "FirstSeason"}),
+		    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"player_id", "to_club_id"}, Fact_Appearances, {"player_id", "club_id"}, "Fact_Appearances", JoinKind.LeftOuter),
+		    #"Expanded Fact_Appearances" = Table.ExpandTableColumn(#"Merged Queries", "Fact_Appearances", {"season", "MinutesShare"}, {"season", "MinutesShare"}),
+		    #"Added Custom1" = Table.AddColumn(#"Expanded Fact_Appearances", "ShareInWindow", each if [season] <> null and [season] >= [FirstSeason] and [season] <= [FirstSeason] + 1 then [MinutesShare] else 0, type number),
+		    #"Grouped Rows" = Table.Group(#"Added Custom1", {"TransferKey", "FirstSeason"}, {{"ShareSum", each List.Sum([ShareInWindow]), type number}}),
+		    #"Added Custom2" = Table.AddColumn(#"Grouped Rows", "MinutesShare2Y", each [ShareSum] / 2, type number),
+		    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "SuccessFlag", each [MinutesShare2Y] >= 0.5, type logical),
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom3",{"ShareSum"})
+		in
+		    #"Removed Columns"
+	lineageTag: 6edde819-dc6a-438d-9abc-757dde00e76e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Club_From =
+		let
+		    Source = transfers,
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"from_club_id", "from_club_name"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"from_club_id", "club_id"}, {"from_club_name", "ClubName"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: cec95914-e226-4d31-ab68-b12ee1700912
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Club_To =
+		let
+		    Source = transfers,
+		    #"Removed Other Columns" = Table.SelectColumns(Source,{"to_club_id", "to_club_name"}),
+		    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"to_club_id", "club_id"}, {"to_club_name", "ClubName"}})
+		in
+		    #"Renamed Columns"
+	lineageTag: 712160e3-d0e9-438b-86cb-00d8baf7a2ef
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Player_LastSeason =
+		let
+		    Source = Fact_Appearances,
+		    #"Filtered Rows" = Table.SelectRows(Source, each ([season] = 2025)),
+		    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "ClubMinutes", each [ClubMatches] * 90, Int64.Type),
+		    #"Grouped Rows" = Table.Group(#"Added Custom", {"player_id"}, {{"LastSeasonMinutes", each List.Sum([Minutes]), Int64.Type}, {"LastSeasonGoals", each List.Sum([Goals]), Int64.Type}, {"LastSeasonAssists", each List.Sum([Assists]), Int64.Type}, {"LastSeasonClubMinutes", each List.Sum([ClubMinutes]), Int64.Type}})
+		in
+		    #"Grouped Rows"
+	lineageTag: 9c3b2ad6-6c3a-479e-9ee0-d0778cb3b445
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Ref_TopClub =
+		let
+		    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("dZFBTsMwEEWvYmXdRZImwV2GIiFQghAVbKIurGYURrh25NiVyo04Bxdj7CAEJl1Z89//M/a465Ii48kqeQIhWSt6gz1VjWhwEMl+1SXZOiPhWpgDSK1EDKmurfz8sHjQEUvLlJQXlFIYQ+3/4pL77OPu1ss4OGDZHKtyUloaNTf8jVKeB0lKiFBeFD4lzARLlGeBKrZFe/ZjDRwRDGtAkGtu7i015VW46YIjLKLBE5hR6wueDS+/Jz3bftlSVKTfKQuGzh0YBFYHUGUbH34Qo5YYMQ/qLWtRChWj1De8dydQ1k0RzK/C553BKNY6hYdXXzvVwyR/Psrnb7SxR9IXsJ/dAD37zdF2/hvyNc+r4MHxHYfIsP8C", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [club_id = _t, ClubName = _t, League = _t]),
+		    #"Changed Type" = Table.TransformColumnTypes(Source,{{"club_id", Int64.Type}, {"ClubName", type text}, {"League", type text}})
+		in
+		    #"Changed Type"
+	lineageTag: 0e79d873-01cf-4404-9825-efe6d8adf04a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

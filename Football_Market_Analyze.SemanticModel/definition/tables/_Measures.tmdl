@@ -1,0 +1,144 @@
+table _Measures
+	lineageTag: f619f5ec-4d1f-42a1-988a-8133d05b062a
+
+	measure 'Total Spend' = SUM ( Fact_Transfers[transfer_fee] )
+		formatString: €#,0
+		displayFolder: 1. Market
+		lineageTag: ffe2926a-584d-40ac-a098-3dd29f13a542
+
+	measure Deals = COUNTROWS ( Fact_Transfers )
+		formatString: #,0
+		displayFolder: 1. Market
+		lineageTag: 5cf91b13-8d52-4dd9-99dc-4903c525bb60
+
+	measure 'Paid Deals' = CALCULATE ( [Deals], Fact_Transfers[FeeType] = "Paid" )
+		formatString: #,0
+		displayFolder: 1. Market
+		lineageTag: acd33edd-92e2-4681-bdcd-7888f6d7397c
+
+	measure 'Median Fee' = CALCULATE ( MEDIAN ( Fact_Transfers[transfer_fee] ), Fact_Transfers[FeeType] = "Paid" )
+		formatString: €#,0
+		displayFolder: 1. Market
+		lineageTag: 01543604-a1d2-4a2c-b0e0-f51d4de08c91
+
+	measure 'Median Fee to Value' = MEDIAN ( Fact_Transfers[FeeToValueRatio] )
+		formatString: 0.00
+		displayFolder: 2. Where and When
+		lineageTag: 2a1e0d00-07f6-4486-851b-97294b365bc2
+
+	measure 'Fee to Value by Seller League' =
+			CALCULATE (
+			    [Median Fee to Value],
+			    USERELATIONSHIP ( Fact_Transfers[SellerLeague], Dim_Competition[competition_id] )
+			)
+		formatString: 0.00
+		displayFolder: 2. Where and When
+		lineageTag: 7abe4369-8dc6-46e7-ba4e-ce0e9ea856cf
+
+	measure 'Median Market Value' = MEDIAN ( Fact_Valuations[MarketValue] )
+		formatString: €#,0
+		displayFolder: 2. Where and When
+		lineageTag: 3f6b4363-de80-4c94-a13f-58c17d94b4ff
+
+	measure 'Total Income' =
+			CALCULATE (
+			    [Total Spend],
+			    USERELATIONSHIP ( Fact_Transfers[from_club_id], Dim_Club[club_id] ),
+			    USERELATIONSHIP ( Fact_Transfers[SellerLeague], Dim_Competition[competition_id] )
+			)
+		formatString: €#,0
+		displayFolder: 3. Clubs
+		lineageTag: 8dd95715-f151-4570-b9e4-c4cca80b1967
+
+	measure Points = CALCULATE ( SUM ( Fact_ClubSeason[Points] ), Dim_Season[InTransferScope] = TRUE () )
+		formatString: #,0
+		displayFolder: 3. Clubs
+		lineageTag: 71e627af-8033-478d-8f1a-1ae6335a294b
+
+	measure 'Net Spend' = IF ( NOT ISBLANK ( [Points] ), [Total Spend] - [Total Income] )
+		formatString: €#,0
+		displayFolder: 3. Clubs
+		lineageTag: 7e5386cb-4c8c-473d-8a28-60bb24550147
+
+	measure 'Points per €m' = DIVIDE ( [Points], [Total Spend] / 1000000 )
+		formatString: #,0.0
+		displayFolder: 3. Clubs
+		lineageTag: cf919703-e7ec-4c06-9cf8-19bb8b6671c7
+
+	measure 'Eligible Deals' = CALCULATE ( [Deals], NOT ISBLANK ( Fact_Transfers[SuccessFlag] ) )
+		formatString: #,0
+		displayFolder: 4. Deal Success
+		lineageTag: e4ff48a5-b913-4a9b-9026-be0e026f83c2
+
+	measure 'Success Rate' = DIVIDE ( CALCULATE ( [Deals], Fact_Transfers[SuccessFlag] = TRUE () ), [Eligible Deals] )
+		formatString: 0.0%
+		displayFolder: 4. Deal Success
+		lineageTag: b97eb3dd-ec5a-4b91-aded-d0d87a6936f7
+
+	measure 'Median Resale Profit' = MEDIAN ( Fact_Transfers[ResaleProfit] )
+		formatString: €#,0
+		displayFolder: 4. Deal Success
+		lineageTag: e89da751-f72b-4c34-9f62-84c53e84d8eb
+
+	measure Players = CALCULATE ( COUNTROWS ( Dim_Player ), NOT ISBLANK ( Dim_Player[Player Score] ) )
+		formatString: #,0
+		displayFolder: 5. Player Finder
+		lineageTag: 4a117b31-f495-4e1c-b4f7-daad4911e262
+
+	measure 'Median Current Value' = CALCULATE ( MEDIAN ( Dim_Player[CurrentMarketValue] ), NOT ISBLANK ( Dim_Player[Player Score] ) )
+		formatString: €#,0
+		displayFolder: 5. Player Finder
+		lineageTag: ba5a081d-3988-49d1-bd37-beab3aba1ec1
+
+	measure 'Expiring Contracts' =
+			CALCULATE (
+			    [Players],
+			    NOT ISBLANK ( Dim_Player[ContractMonthsLeft] ),
+			    Dim_Player[ContractMonthsLeft] >= 0,
+			    Dim_Player[ContractMonthsLeft] < 18
+			)
+		formatString: #,0
+		displayFolder: 5. Player Finder
+		lineageTag: 966107d6-4b3a-4037-a559-30a34c5edec6
+
+	measure 'Position Rank' =
+			VAR CurScore = SELECTEDVALUE ( Dim_Player[Player Score] )
+			VAR CurPos = SELECTEDVALUE ( Dim_Player[position] )
+			VAR Pool =
+			    FILTER (
+			        ALLSELECTED ( Dim_Player[player_id], Dim_Player[position], Dim_Player[Player Score] ),
+			        Dim_Player[position] = CurPos && NOT ISBLANK ( Dim_Player[Player Score] )
+			    )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Dim_Player[player_id] ) && NOT ISBLANK ( CurScore ),
+			        RANKX ( Pool, Dim_Player[Player Score], CurScore, DESC, DENSE )
+			    )
+		formatString: #,0
+		displayFolder: 5. Player Finder
+		lineageTag: e820a4e9-71b4-40ce-bf2e-cd90436e3c06
+
+	measure 'Success Rate by Seller League' =
+			CALCULATE (
+			    [Success Rate],
+			    USERELATIONSHIP ( Fact_Transfers[SellerLeague], Dim_Competition[competition_id] )
+			)
+		formatString: 0.0%
+		displayFolder: 2. Where and When
+		lineageTag: 5c0e8f2a-3b71-4d9e-a6c4-81f2d7e09b13
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b5bf92b-4987-466b-a502-caece6eb304f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", 1 )
+

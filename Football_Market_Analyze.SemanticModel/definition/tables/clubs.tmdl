@@ -1,0 +1,161 @@
+table clubs
+	lineageTag: 9a5e3e98-87c9-4998-b77f-96e2767509f7
+
+	column club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a648f2a2-fe5c-4465-8567-b605fb7a9793
+		summarizeBy: sum
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column club_code
+		dataType: string
+		lineageTag: e2b83670-36d5-4afe-8ab6-ddd2a62b2d12
+		summarizeBy: none
+		sourceColumn: club_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: b266f171-8419-4d25-bf8d-6d7f56fb7c14
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column domestic_competition_id
+		dataType: string
+		lineageTag: a124a2a5-63e6-46a5-b68e-957556e60679
+		summarizeBy: none
+		sourceColumn: domestic_competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_market_value
+		dataType: string
+		lineageTag: 1620cddd-c90e-40fa-a711-4625ac64b5fa
+		summarizeBy: none
+		sourceColumn: total_market_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column squad_size
+		dataType: int64
+		formatString: 0
+		lineageTag: 5919c2f0-6a96-436a-a087-bddaca05687e
+		summarizeBy: sum
+		sourceColumn: squad_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_age
+		dataType: double
+		lineageTag: 681aa9f8-4e51-4082-a1ff-38535a1267f2
+		summarizeBy: sum
+		sourceColumn: average_age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column foreigners_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 40c901bf-563a-4e41-8878-4a3010d901f6
+		summarizeBy: sum
+		sourceColumn: foreigners_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column foreigners_percentage
+		dataType: double
+		lineageTag: 03505be0-964c-4c79-bb9d-af74288fcda8
+		summarizeBy: sum
+		sourceColumn: foreigners_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column national_team_players
+		dataType: int64
+		formatString: 0
+		lineageTag: 5737ed4b-6087-4ca2-a706-92635a581da8
+		summarizeBy: sum
+		sourceColumn: national_team_players
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_name
+		dataType: string
+		lineageTag: b81385fa-b42e-4f01-b723-a9b3ac02621a
+		summarizeBy: none
+		sourceColumn: stadium_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column stadium_seats
+		dataType: int64
+		formatString: 0
+		lineageTag: 015567c7-3a52-42c3-941b-9a42284fdbc2
+		summarizeBy: sum
+		sourceColumn: stadium_seats
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_transfer_record
+		dataType: string
+		lineageTag: 9032c853-06e9-4e72-9689-a293d492a066
+		summarizeBy: none
+		sourceColumn: net_transfer_record
+
+		annotation SummarizationSetBy = Automatic
+
+	column coach_name
+		dataType: string
+		lineageTag: d6113740-07c1-4d99-8438-cd317a5a6a07
+		summarizeBy: none
+		sourceColumn: coach_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_season
+		dataType: int64
+		formatString: 0
+		lineageTag: 477597b9-4df3-414a-b219-fab2efe5d42a
+		summarizeBy: sum
+		sourceColumn: last_season
+
+		annotation SummarizationSetBy = Automatic
+
+	column filename
+		dataType: string
+		lineageTag: e7b9ebac-7f8d-41c6-a2c8-0e6f04c0260f
+		summarizeBy: none
+		sourceColumn: filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column url
+		dataType: string
+		lineageTag: 0f8ce6ca-be4a-449f-8b64-f88fe7dbd7b0
+		summarizeBy: none
+		sourceColumn: url
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clubs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\Study\Uni\BI\Project\data\raw\clubs.csv"),[Delimiter=",", Columns=17, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"club_id", Int64.Type}, {"club_code", type text}, {"name", type text}, {"domestic_competition_id", type text}, {"total_market_value", type text}, {"squad_size", Int64.Type}, {"average_age", type number}, {"foreigners_number", Int64.Type}, {"foreigners_percentage", type number}, {"national_team_players", Int64.Type}, {"stadium_name", type text}, {"stadium_seats", Int64.Type}, {"net_transfer_record", type text}, {"coach_name", type text}, {"last_season", Int64.Type}, {"filename", type text}, {"url", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Exception
+

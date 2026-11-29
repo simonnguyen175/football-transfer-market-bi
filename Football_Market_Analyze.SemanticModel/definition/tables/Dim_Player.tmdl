@@ -1,0 +1,206 @@
+table Dim_Player
+	lineageTag: 65c021d2-c21d-4c32-8786-8369f1966b52
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5aa9287b-c595-4d8f-8017-eec58e3ecc4c
+		summarizeBy: none
+		sourceColumn: player_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlayerName
+		dataType: string
+		lineageTag: b942e48c-3ed8-4415-bce3-5e83899c6c1a
+		summarizeBy: none
+		sourceColumn: PlayerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4793e30e-f9b5-436c-bee4-aee754dccbd5
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column position
+		dataType: string
+		lineageTag: 3d7ac038-5e5f-497a-beb0-cb5d4ac3bc9a
+		summarizeBy: none
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_position
+		dataType: string
+		lineageTag: 3fc04b9f-003a-4872-afef-0d9cf1cb2f80
+		summarizeBy: none
+		sourceColumn: sub_position
+
+		annotation SummarizationSetBy = Automatic
+
+	column foot
+		dataType: string
+		lineageTag: bc6762b8-5312-4eba-a937-99018c0caa39
+		summarizeBy: none
+		sourceColumn: foot
+
+		annotation SummarizationSetBy = Automatic
+
+	column height_in_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 20cfd44f-fddc-47e6-b341-c9952ea64dc5
+		summarizeBy: none
+		sourceColumn: height_in_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_of_citizenship
+		dataType: string
+		lineageTag: f1bd8530-fad9-46e6-b1c3-aea654c422e0
+		summarizeBy: none
+		sourceColumn: country_of_citizenship
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract_expiration_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cda37b53-5f67-47dd-8e99-0959b90f6c5d
+		summarizeBy: none
+		sourceColumn: contract_expiration_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CurrentMarketValue
+		dataType: int64
+		formatString: 0
+		lineageTag: 924924e1-eb90-4efb-960a-2c6ff66c8aa3
+		summarizeBy: sum
+		sourceColumn: CurrentMarketValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column HighestMarketValue
+		dataType: int64
+		formatString: 0
+		lineageTag: d646abf9-0e66-492d-be34-1f1fe0f7886e
+		summarizeBy: sum
+		sourceColumn: HighestMarketValue
+
+		annotation SummarizationSetBy = Automatic
+
+	column current_club_name
+		dataType: string
+		lineageTag: e5785e25-d4dc-4a41-8fdb-271099bcfd98
+		summarizeBy: none
+		sourceColumn: current_club_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column image_url
+		dataType: string
+		lineageTag: 45700cfe-9578-42b2-951a-3f7a753d10da
+		summarizeBy: none
+		sourceColumn: image_url
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c090629-0fed-4167-9f99-00b74af34dbe
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractMonthsLeft
+		dataType: int64
+		formatString: 0
+		lineageTag: 335f2d43-af10-4189-8078-d05d020fb89b
+		summarizeBy: none
+		sourceColumn: ContractMonthsLeft
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastSeasonMinutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0d416444-8431-401d-9f82-a4c309e9f7b1
+		summarizeBy: none
+		sourceColumn: LastSeasonMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastSeasonGoals
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9fa5c6eb-5628-438b-adee-c16696e8f54a
+		summarizeBy: none
+		sourceColumn: LastSeasonGoals
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastSeasonAssists
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9e9796b8-c84d-4cac-b6d8-55d42dd9ad16
+		summarizeBy: none
+		sourceColumn: LastSeasonAssists
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastSeasonClubMinutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: eb9e2fee-6b40-4f4c-844f-27b4132b476d
+		summarizeBy: none
+		sourceColumn: LastSeasonClubMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Player Score' =
+			VAR Mins = Dim_Player[LastSeasonMinutes]
+			VAR Share = MIN ( DIVIDE ( Mins, Dim_Player[LastSeasonClubMinutes] ), 1 )
+			VAR GA90 = MIN ( DIVIDE ( ( Dim_Player[LastSeasonGoals] + Dim_Player[LastSeasonAssists] ) * 90, Mins ), 1 )
+			VAR Months = Dim_Player[ContractMonthsLeft]
+			VAR ContractBonus = IF ( NOT ISBLANK ( Months ) && Months >= 0 && Months < 18, 1, 0 )
+			RETURN
+			    IF ( Mins >= 900, ROUND ( 50 * Share + 30 * GA90 + 20 * ContractBonus, 1 ) )
+		dataType: double
+		formatString: 0.0
+		lineageTag: 88fb0f07-9207-497a-8b21-72c4266b22a7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Dim_Player = m
+		mode: import
+		source =
+				let
+				    Source = players,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"player_id", "name", "date_of_birth", "position", "sub_position", "foot", "height_in_cm", "country_of_citizenship", "contract_expiration_date", "market_value_in_eur", "highest_market_value_in_eur", "current_club_name", "image_url"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Other Columns",{{"name", "PlayerName"}, {"market_value_in_eur", "CurrentMarketValue"}, {"highest_market_value_in_eur", "HighestMarketValue"}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Renamed Columns","Missing","Unknown",Replacer.ReplaceValue,{"position"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Replaced Value",{{"date_of_birth", type date}, {"contract_expiration_date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Age", each Number.RoundDown(Duration.Days(#date(2026, 11, 22) - [date_of_birth]) / 365.25), Int64.Type),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "ContractMonthsLeft", each (Date.Year([contract_expiration_date]) - 2026) * 12 + Date.Month([contract_expiration_date]) - 11, Int64.Type),
+				    #"Merged Queries" = Table.NestedJoin(#"Added Custom1", {"player_id"}, Player_LastSeason, {"player_id"}, "Player_LastSeason", JoinKind.LeftOuter),
+				    #"Expanded Player_LastSeason" = Table.ExpandTableColumn(#"Merged Queries", "Player_LastSeason", {"LastSeasonMinutes", "LastSeasonGoals", "LastSeasonAssists", "LastSeasonClubMinutes"}, {"LastSeasonMinutes", "LastSeasonGoals", "LastSeasonAssists", "LastSeasonClubMinutes"})
+				in
+				    #"Expanded Player_LastSeason"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

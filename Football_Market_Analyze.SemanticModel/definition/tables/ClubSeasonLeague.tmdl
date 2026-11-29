@@ -1,0 +1,48 @@
+table ClubSeasonLeague
+	lineageTag: cc2f51cf-bc6a-43ab-9dc7-cf6b72e35247
+
+	column club_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 14ed29ab-8534-4d09-8c1a-4aea7a97880a
+		summarizeBy: sum
+		sourceColumn: club_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: int64
+		formatString: 0
+		lineageTag: 979b0808-0007-4778-8994-ee9313174b5c
+		summarizeBy: sum
+		sourceColumn: season
+
+		annotation SummarizationSetBy = Automatic
+
+	column competition_id
+		dataType: string
+		lineageTag: b5cd8138-3131-4a61-a5d4-2f4f33236bd5
+		summarizeBy: none
+		sourceColumn: competition_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ClubSeasonLeague = m
+		mode: import
+		source =
+				let
+				    Source = club_games,
+				    #"Removed Other Columns" = Table.SelectColumns(Source,{"game_id", "club_id"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"game_id"}, games, {"game_id"}, "games", JoinKind.Inner),
+				    #"Expanded games" = Table.ExpandTableColumn(#"Merged Queries", "games", {"season", "competition_id", "competition_type"}, {"season", "competition_id", "competition_type"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Expanded games", each ([competition_type] = "domestic_league")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"competition_type", "game_id"}),
+				    #"Grouped Rows" = Table.Group(#"Removed Columns", {"club_id", "season", "competition_id"}, {{"Matches", each Table.RowCount(_), Int64.Type}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Grouped Rows",{"Matches"})
+				in
+				    #"Removed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

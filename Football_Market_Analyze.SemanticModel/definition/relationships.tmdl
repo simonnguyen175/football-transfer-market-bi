@@ -1,0 +1,68 @@
+relationship 007d8a3c-182d-454a-bd3d-472eaca71ac8
+	fromColumn: Fact_Transfers.to_club_id
+	toColumn: Dim_Club.club_id
+
+relationship 9af63468-d60b-451a-b11f-18b8e46e97f7
+	isActive: false
+	fromColumn: Fact_Transfers.from_club_id
+	toColumn: Dim_Club.club_id
+
+relationship 28e0cdb8-677a-4d4c-a348-7675643066f8
+	fromColumn: Fact_Transfers.BuyerLeague
+	toColumn: Dim_Competition.competition_id
+
+relationship 2250596a-14e2-4fa7-8c48-32988906ebd3
+	isActive: false
+	fromColumn: Fact_Transfers.SellerLeague
+	toColumn: Dim_Competition.competition_id
+
+relationship 096d6e37-9d2a-46b0-a9d7-eaac75f796b2
+	fromColumn: Fact_Transfers.player_id
+	toColumn: Dim_Player.player_id
+
+relationship 0a1161ec-aa81-4deb-9df2-dcbf70e3a70b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Transfers.transfer_date
+	toColumn: Dim_Date.Date
+
+relationship ef8e3c61-f070-4637-9667-6078e41879cd
+	fromColumn: Fact_Transfers.SeasonYear
+	toColumn: Dim_Season.SeasonYear
+
+relationship c1d965f2-bf70-431e-b936-f5acb7cf1502
+	fromColumn: Fact_Appearances.player_id
+	toColumn: Dim_Player.player_id
+
+relationship cb39105e-548f-4b2b-903a-7885e2f6c7dc
+	fromColumn: Fact_Appearances.club_id
+	toColumn: Dim_Club.club_id
+
+relationship 8ccb329c-c17f-4ffb-91ce-3ac097117dc1
+	fromColumn: Fact_Appearances.season
+	toColumn: Dim_Season.SeasonYear
+
+relationship 3baeb3e6-6f20-4121-842f-0a04b2da3d88
+	fromColumn: Fact_Appearances.competition_id
+	toColumn: Dim_Competition.competition_id
+
+relationship 3a4e0353-d89a-483b-abae-542eea3d244f
+	fromColumn: Fact_ClubSeason.club_id
+	toColumn: Dim_Club.club_id
+
+relationship b9b228a0-12da-4944-990e-7037bc1c47ac
+	fromColumn: Fact_ClubSeason.season
+	toColumn: Dim_Season.SeasonYear
+
+relationship b5c804f7-650a-4126-961c-a7061e56496b
+	fromColumn: Fact_ClubSeason.competition_id
+	toColumn: Dim_Competition.competition_id
+
+relationship defe0067-a94e-41cb-b0d7-8e04ee63853a
+	fromColumn: Fact_Valuations.player_id
+	toColumn: Dim_Player.player_id
+
+relationship 6c01a6a0-c231-451e-97cf-5fd142a0c5b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Valuations.date
+	toColumn: Dim_Date.Date
+

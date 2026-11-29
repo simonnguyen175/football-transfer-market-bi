@@ -1,0 +1,269 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 75
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 3859.982246262377,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "transfers",
+          "nodeLineageTag": "171d7f6f-0195-4cfc-9df4-b93c13495ca5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 4380.982246262377,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "players",
+          "nodeLineageTag": "3fcc983f-68e8-48a5-954f-89ae2b2af874",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1637.9822462623772,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "appearances",
+          "nodeLineageTag": "8aa979db-1f62-4d5d-b435-8c87166283ac",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1921.9822462623772,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "club_games",
+          "nodeLineageTag": "72e53d06-84b0-488f-be42-a4dcc4e32e08",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2205.982246262377,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "clubs",
+          "nodeLineageTag": "9a5e3e98-87c9-4998-b77f-96e2767509f7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2489.982246262377,
+            "y": 362.15984908791563
+          },
+          "nodeIndex": "ClubSeasonLeague",
+          "nodeLineageTag": "cc2f51cf-bc6a-43ab-9dc7-cf6b72e35247",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2773.982246262377,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "competitions",
+          "nodeLineageTag": "2b22232e-8384-420f-b1df-a04440c7b567",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1119.8152218335888,
+            "y": 303.53292714658949
+          },
+          "nodeIndex": "Dim_Club",
+          "nodeLineageTag": "1a18f117-4a82-48fb-88a1-f10d8a6491f6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 903.344159706863,
+            "y": 650.31969817583126
+          },
+          "nodeIndex": "Dim_Competition",
+          "nodeLineageTag": "20f52a24-e200-40af-b597-70017188fbce",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 183.03522374969225,
+            "y": 300.19758423910719
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "666f10e9-a424-491f-b8d4-e6bed11ffc94",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 409.2865433988527,
+            "y": -50
+          },
+          "nodeIndex": "Dim_Player",
+          "nodeLineageTag": "65c021d2-c21d-4c32-8786-8369f1966b52",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1255.413464228141,
+            "y": 77.920275269724584
+          },
+          "nodeIndex": "Dim_Season",
+          "nodeLineageTag": "a32b2d8d-6c6e-46c9-bb34-a0060d90bf49",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 971.2375555226,
+            "y": -46.620823472723828
+          },
+          "nodeIndex": "Fact_Appearances",
+          "nodeLineageTag": "7c8b29df-8a9a-4a93-99fe-9406ae380b85",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1403.9822462623774,
+            "y": 379.415260467379
+          },
+          "nodeIndex": "Fact_ClubSeason",
+          "nodeLineageTag": "3f55cac3-cedd-4c69-b3b4-d7c935be04e7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 687.14729538063352,
+            "y": 300.18270664443446
+          },
+          "nodeIndex": "Fact_Transfers",
+          "nodeLineageTag": "3c18005d-9134-4a27-9689-335cb956e8d5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 26.011766743301109
+          },
+          "nodeIndex": "Fact_Valuations",
+          "nodeLineageTag": "e9857a2e-6757-42ba-a24a-db40d8d0223e",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3057.982246262377,
+            "y": 288.15984908791563
+          },
+          "nodeIndex": "games",
+          "nodeLineageTag": "cd9189f8-87e4-4362-8064-76e6350e1dd5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3341.982246262377,
+            "y": 326.15984908791563
+          },
+          "nodeIndex": "player_valuations",
+          "nodeLineageTag": "a29db6b4-eaae-43a5-b29a-eb4394c378e0",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3625.982246262377,
+            "y": 350.15984908791563
+          },
+          "nodeIndex": "Ref_League",
+          "nodeLineageTag": "b96c9c9f-881f-441e-b7e8-a49b0c05d449",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
