@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a9c070b2efcb4f469f15",
   "position": {
-    "x": 40,
-    "y": 20,
-    "z": 0,
+    "x": 110,
+    "y": 12,
+    "z": 1000,
     "height": 80,
-    "width": 1840,
-    "tabOrder": 0
+    "width": 1420,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "4. Deal Success",
+                    "value": "4. Player Selection",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontSize": "22pt",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -30,14 +31,52 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which signings by top clubs succeed? Success = the player gets at least 50% of league minutes in the first 2 seasons.",
-                    "textStyle": {
-                      "fontSize": "13pt"
-                    }
+                    "value": ""
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

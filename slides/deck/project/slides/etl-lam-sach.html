@@ -1,0 +1,14 @@
+<section id="etl-lam-sach" class="light bullets-slide">
+<div class="head">
+<p class="eyebrow">Quy trình ETL</p>
+<h2>Làm sạch dữ liệu</h2>
+</div>
+<ul class="bullets">
+<li>Bỏ ngày chuyển nhượng trong tương lai (2028, 2030) và CLB giả (Without Club, Retired, Unknown): <b>175.165 → 142.115</b> dòng.</li>
+<li>Phân biệt phí trống (không công bố) với phí 0 (chuyển tự do), vì gộp chung sẽ làm sai phí trung bình.</li>
+<li>Dữ liệu không có cột cho mượn: phí 0 và quay về CLB cũ trong ≤ 400 ngày được coi là <b>cho mượn</b>.</li>
+<li>Giải đấu của CLB tra theo <b>đúng mùa</b> chuyển nhượng, vì bảng clubs chỉ ghi giải hiện tại.</li>
+<li>Phí ≥ €50 triệu (P99) được đánh dấu ngoại lai, <b>không xóa</b>, vì đó là thương vụ thật.</li>
+</ul>
+<aside>Toàn bộ làm bằng thao tác giao diện Power Query (Filter Rows, Conditional Column, Merge Queries, Group By). Bảng gốc và bảng trung gian không nạp vào model để model gọn. Ví dụ cho mượn: Osimhen Napoli → Galatasaray (phí 0) rồi quay về Napoli.</aside>
+</section>

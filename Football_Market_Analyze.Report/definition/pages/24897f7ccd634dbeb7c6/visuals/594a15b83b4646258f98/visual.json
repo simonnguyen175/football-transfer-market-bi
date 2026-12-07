@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "594a15b83b4646258f98",
   "position": {
-    "x": 40,
-    "y": 250,
-    "z": 2000,
+    "x": 24,
+    "y": 247,
+    "z": 4000,
     "height": 110,
-    "width": 300,
-    "tabOrder": 2000
+    "width": 290,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,6 +28,7 @@
               },
               "queryRef": "Fact_Transfers.TransferWindow",
               "nativeQueryRef": "TransferWindow",
+              "displayName": "Transfer window",
               "active": true
             }
           ]

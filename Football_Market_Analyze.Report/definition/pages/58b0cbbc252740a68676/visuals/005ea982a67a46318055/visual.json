@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "005ea982a67a46318055",
   "position": {
-    "x": 40,
-    "y": 20,
-    "z": 0,
-    "height": 100,
-    "width": 1840,
-    "tabOrder": 0
+    "x": 110,
+    "y": 12,
+    "z": 1000,
+    "height": 80,
+    "width": 1420,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "6. Recommendations",
+                    "value": "7. Recommendations",
                     "textStyle": {
                       "fontSize": "22pt",
-                      "fontWeight": "bold"
+                      "fontWeight": "bold",
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -30,9 +31,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Transfer market 2020/21–2025/26. For the sporting director of a top club (one of the 4 clubs with the most league points in each Top-5 league), summer budget up to €100m.",
+                    "value": "Can money buy success? Only when it is spent right. For the sporting director of a top club (one of the 4 clubs with the most league points in each Top-5 league).",
                     "textStyle": {
-                      "fontSize": "13pt"
+                      "fontSize": "12pt",
+                      "color": "#D9EADF"
                     }
                   }
                 ]
@@ -42,6 +44,47 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

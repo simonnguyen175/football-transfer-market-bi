@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "1c295e39a5824ecca649",
   "position": {
-    "x": 370,
-    "y": 290,
-    "z": 6000,
-    "height": 760,
-    "width": 745,
-    "tabOrder": 6000
+    "x": 338,
+    "y": 263,
+    "z": 11000,
+    "height": 793,
+    "width": 770,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -93,7 +93,26 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257DE0'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

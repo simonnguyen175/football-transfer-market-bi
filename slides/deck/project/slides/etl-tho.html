@@ -1,0 +1,18 @@
+<section id="etl-tho">
+<div class="head">
+<p class="eyebrow">Quy trình ETL</p>
+<h2>Dữ liệu thô: 8 bảng CSV từ Transfermarkt</h2>
+</div>
+<table class="data" style="transform:translate(0, 4px)">
+<tr><th style="width:300px">Bảng</th><th class="n" style="width:220px">Số dòng</th><th>Nội dung</th></tr>
+<tr><td class="t">transfers</td><td class="n">175.165</td><td>Thương vụ: ngày, CLB bán, CLB mua, phí, định giá lúc chuyển</td></tr>
+<tr><td class="t">player_valuations</td><td class="n">656.301</td><td>Lịch sử định giá của từng cầu thủ</td></tr>
+<tr><td class="t">appearances</td><td class="n">1.894.350</td><td>Số phút, bàn thắng, kiến tạo của cầu thủ trong từng trận</td></tr>
+<tr><td class="t">players</td><td class="n">50.149</td><td>Cầu thủ: ngày sinh, vị trí, hợp đồng, định giá hiện tại</td></tr>
+<tr><td class="t">games</td><td class="n">88.958</td><td>Trận đấu: giải, mùa, ngày, tỉ số</td></tr>
+<tr><td class="t">club_games</td><td class="n">177.916</td><td>Kết quả trận theo từng CLB, dùng để tính điểm mỗi mùa</td></tr>
+<tr><td class="t">clubs</td><td class="n">796</td><td>Danh sách CLB</td></tr>
+<tr><td class="t">competitions</td><td class="n">65</td><td>Giải đấu và quốc gia</td></tr>
+</table>
+<aside>Chỉ 14 giải có dữ liệu trận đấu từ 2012 (Top 5 cùng Bồ Đào Nha, Hà Lan, Bỉ, Đan Mạch, Nga, Thổ Nhĩ Kỳ, Ukraine, Hy Lạp, Scotland); 17 giải còn lại chỉ có từ 2024. Bảng clubs chỉ ghi giải hiện tại, nên giải của CLB theo từng mùa phải suy ra từ games và club_games.</aside>
+</section>

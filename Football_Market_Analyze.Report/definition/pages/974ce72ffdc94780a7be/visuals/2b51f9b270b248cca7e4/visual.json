@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "2b51f9b270b248cca7e4",
   "position": {
-    "x": 40,
-    "y": 20,
-    "z": 0,
+    "x": 110,
+    "y": 12,
+    "z": 1000,
     "height": 80,
-    "width": 1840,
-    "tabOrder": 0
+    "width": 1420,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -21,8 +21,9 @@
                   {
                     "value": "3. Club Efficiency",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontSize": "22pt",
-                      "fontWeight": "bold"
+                      "color": "#ffffff"
                     }
                   }
                 ]
@@ -30,14 +31,52 @@
               {
                 "textRuns": [
                   {
-                    "value": "Which top clubs turn transfer spending into league points? (20 top clubs, 2020/21–2025/26)",
-                    "textStyle": {
-                      "fontSize": "13pt"
-                    }
+                    "value": ""
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

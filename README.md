@@ -1,7 +1,8 @@
 # Football Transfer Market Intelligence (Power BI)
 
-University BI course project. It analyses the football transfer market for seasons **2020/21–2025/26** and gives
-recommendations to the sporting director of a **top club in a Top-5 league** with a summer budget of up to **€100m**.
+**Optimal transfer spending for top clubs.** University BI course project. It analyses the transfer market for
+seasons **2020/21–2025/26** and gives recommendations to the sporting director of a **top club in a Top-5 league**:
+whom to buy, where and when, how much to pay, and how to measure the result.
 
 ## Contents
 
@@ -9,7 +10,7 @@ recommendations to the sporting director of a **top club in a Top-5 league** wit
 |---|---|
 | `Football_Market_Analyze.pbip` | Power BI project (open with Power BI Desktop) |
 | `Football_Market_Analyze.SemanticModel/` | Data model (TMDL): Power Query steps, tables, relationships, DAX measures |
-| `Football_Market_Analyze.Report/` | Report (PBIR): 6 pages |
+| `Football_Market_Analyze.Report/` | Report (PBIR): 7 pages and a custom theme |
 | `scripts/` | Python scripts that recompute the key numbers to check the model |
 | `docs/`, `WEEK*.md`, `PLAN.md` | Plan, weekly guides and defence notes (Vietnamese) |
 
@@ -18,9 +19,10 @@ recommendations to the sporting director of a **top club in a Top-5 league** wit
 1. Market Overview
 2. Where and When to Buy
 3. Club Efficiency
-4. Deal Success
-5. Player Finder
-6. Recommendations
+4. Player Selection
+5. Spending
+6. Player Finder
+7. Recommendations
 
 ## Data
 

@@ -1,0 +1,102 @@
+table Player_Season
+	isHidden
+	lineageTag: 55d08b56-4318-4330-83bc-d2f6449246ab
+
+	column player_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e2af84f-e774-4a21-a58f-36d574dd2e35
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Fact_Appearances[player_id]
+
+		annotation SummarizationSetBy = Automatic
+
+	column season
+		dataType: int64
+		formatString: 0
+		lineageTag: cb57d755-5eb6-42ca-b39b-14e166580643
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Fact_Appearances[season]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6fd74d72-5664-4bbb-ad48-418d850bb2a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Minutes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Goals
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b2190a1-9ef3-4442-99a2-debdc2b5547b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Goals]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assists
+		dataType: int64
+		formatString: 0
+		lineageTag: dab7da54-2850-4816-971c-da4d1c36f9ad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Assists]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClubMinutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 156fdf7a-d9f1-41ba-b35f-2cf76eeff1e7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ClubMinutes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutesShare
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f159ee1b-bd42-4018-b17e-74c165ab4e88
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MinutesShare]
+
+		annotation SummarizationSetBy = Automatic
+
+	column GA90
+		dataType: double
+		formatString: 0.00
+		lineageTag: bfc95adb-5969-4fc2-ba06-da23b3382eac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [GA90]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Player_Season = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    SUMMARIZECOLUMNS (
+				        Fact_Appearances[player_id],
+				        Fact_Appearances[season],
+				        "Minutes", SUM ( Fact_Appearances[Minutes] ),
+				        "Goals", SUM ( Fact_Appearances[Goals] ),
+				        "Assists", SUM ( Fact_Appearances[Assists] ),
+				        "ClubMinutes", SUMX ( Fact_Appearances, Fact_Appearances[ClubMatches] * 90 )
+				    ),
+				    "MinutesShare", IF ( [ClubMinutes] > 0, MIN ( DIVIDE ( [Minutes], [ClubMinutes] ), 1 ) ),
+				    "GA90", IF ( [Minutes] >= 450, DIVIDE ( ( [Goals] + [Assists] ) * 90, [Minutes] ) )
+				)
+
+	annotation PBI_Id = 94b14aa526244c99aa8e9d82afc68187
+

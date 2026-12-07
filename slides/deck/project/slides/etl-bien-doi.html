@@ -1,0 +1,28 @@
+<section id="etl-bien-doi" class="etl-list">
+<div class="title-col">
+<h1>Quy trình ETL</h1>
+<p class="subtitle">Biến đổi dữ liệu</p>
+</div>
+<div class="tree">
+<div>
+<h3>Dimension Tables</h3>
+<ul class="lv1">
+<li>Dim_Player:<ul class="lv2"><li>Age</li><li>ContractMonthsLeft</li><li>Player Score</li><li>…</li></ul></li>
+<li>Dim_Club:<ul class="lv2"><li>ClubGroup</li><li>CurrentLeague</li></ul></li>
+<li>Dim_Competition:<ul class="lv2"><li>League</li><li>LeagueTier</li></ul></li>
+<li>Dim_Season:<ul class="lv2"><li>SeasonLabel</li><li>InTransferScope</li></ul></li>
+<li>Dim_Date:<ul class="lv2"><li>Year, Quarter</li><li>MonthName</li><li>…</li></ul></li>
+</ul>
+</div>
+<div>
+<h3>Fact Tables</h3>
+<ul class="lv1">
+<li>Fact_Transfers:<ul class="lv2"><li>FeeType</li><li>AgeGroup</li><li>IsLoanLike</li><li>SuccessFlag</li><li>PrevSeasonRole</li><li>ValueTrend</li><li>…</li></ul></li>
+<li>Fact_Appearances:<ul class="lv2"><li>ClubMatches</li><li>MinutesShare</li></ul></li>
+<li>Fact_ClubSeason:<ul class="lv2"><li>Points</li><li>Losses, GoalDiff</li></ul></li>
+<li>Fact_Valuations:<ul class="lv2"><li>Age</li></ul></li>
+</ul>
+</div>
+</div>
+<aside>Dim_Player: Age = tuổi hiện tại; ContractMonthsLeft = số tháng còn lại của hợp đồng; Player Score = 50 × tỷ lệ phút 2025/26 + 30 × min(G+A/90, 1) + 20 nếu hợp đồng còn dưới 18 tháng. Dim_Club: ClubGroup = "Top club" cho 20 CLB nhiều điểm nhất (4 CLB mỗi giải Top 5). Dim_Competition: LeagueTier = Top 5 / Selling League / Other. Dim_Season: InTransferScope đánh dấu mùa trong phạm vi phân tích. Dim_Date và Dim_Season tạo bằng DAX. Fact_Transfers: FeeType = Paid / Free / Undisclosed; IsLoanLike = phí 0 và quay về CLB cũ trong ≤ 400 ngày; SuccessFlag = đá ≥ 50% số phút VĐQG trong 2 mùa đầu; PrevSeasonRole = tỷ lệ phút mùa trước khi chuyển đến; ValueTrend = định giá thay đổi thế nào trong 12 tháng trước thương vụ. Fact_Appearances: MinutesShare = phút đã đá / (số trận của CLB × 90). Fact_ClubSeason: Points = thắng × 3 + hòa, chỉ trận VĐQG. Fact_Valuations: Age = tuổi tại thời điểm định giá.</aside>
+</section>

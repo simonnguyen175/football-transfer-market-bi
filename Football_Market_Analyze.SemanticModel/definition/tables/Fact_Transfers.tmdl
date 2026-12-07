@@ -303,6 +303,247 @@ table Fact_Transfers
 
 		annotation SummarizationSetBy = Automatic
 
+	column SourceLeague
+		dataType: string
+		lineageTag: 1402355b-5719-40e7-82ee-203c92b61735
+		summarizeBy: none
+		sourceColumn: SourceLeague
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season1Share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c229d586-46e4-4a45-b439-67fe32642dcd
+		summarizeBy: none
+		sourceColumn: Season1Share
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season2Share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a87c69aa-fab8-47f9-9312-06f27d49fe05
+		summarizeBy: none
+		sourceColumn: Season2Share
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season1Role
+		dataType: string
+		lineageTag: 2904a868-9c5e-4787-8b7d-e368db737e00
+		summarizeBy: none
+		sourceColumn: Season1Role
+		sortByColumn: Season1RoleOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season1RoleOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5c66ebad-04dd-4fed-8ac2-3d48e2a11d67
+		summarizeBy: none
+		sourceColumn: Season1RoleOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Season2Starter
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dcbc4378-40bd-4c45-a3eb-24410f2fd2d3
+		summarizeBy: none
+		sourceColumn: Season2Starter
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevShare =
+			LOOKUPVALUE (
+			    Player_Season[MinutesShare],
+			    Player_Season[player_id], Fact_Transfers[player_id],
+			    Player_Season[season], Fact_Transfers[SeasonYear] - 1
+			)
+		dataType: double
+		formatString: 0.0%
+		lineageTag: f3aae35d-14e2-4455-bec4-52db8e332be1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevGA90 =
+			LOOKUPVALUE (
+			    Player_Season[GA90],
+			    Player_Season[player_id], Fact_Transfers[player_id],
+			    Player_Season[season], Fact_Transfers[SeasonYear] - 1
+			)
+		dataType: double
+		formatString: 0.00
+		lineageTag: 1e2a58f6-d479-41f1-a271-0f44eb61e205
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevSeasonRoleOrder =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Fact_Transfers[PrevShare] ) || Fact_Transfers[PrevShare] < 0.25, 1,
+			    Fact_Transfers[PrevShare] < 0.5, 2,
+			    Fact_Transfers[PrevShare] < 0.75, 3,
+			    4
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2762bd81-5077-4d2a-bd1b-5495759312f6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevSeasonRole = SWITCH ( Fact_Transfers[PrevSeasonRoleOrder], 1, "< 25% / no data", 2, "25–50%", 3, "50–75%", "≥ 75%" )
+		dataType: string
+		lineageTag: bff700cb-fef4-44b5-9023-d46f7d430089
+		summarizeBy: none
+		sortByColumn: PrevSeasonRoleOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevOutputOrder =
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Fact_Transfers[PrevGA90] ) || ISBLANK ( Fact_Transfers[PrevShare] ), 5,
+			    Fact_Transfers[PrevGA90] >= 0.5 && Fact_Transfers[PrevShare] >= 0.5, 1,
+			    Fact_Transfers[PrevGA90] >= 0.5, 2,
+			    Fact_Transfers[PrevShare] >= 0.5, 3,
+			    4
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4cda0d1a-a721-4549-a2eb-46c76bb1deb2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrevOutput =
+			SWITCH (
+			    Fact_Transfers[PrevOutputOrder],
+			    1, "High output, starter",
+			    2, "High output, not a starter",
+			    3, "Lower output, starter",
+			    4, "Lower output, not a starter",
+			    "No data"
+			)
+		dataType: string
+		lineageTag: 18a7d283-9b40-46be-b145-b172c370eb8f
+		summarizeBy: none
+		sortByColumn: PrevOutputOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueBefore =
+			VAR p = Fact_Transfers[player_id]
+			VAR d = Fact_Transfers[transfer_date]
+			VAR ValueDate =
+			    IF (
+			        Fact_Transfers[FeeType] = "Paid",
+			        CALCULATE (
+			            MAX ( Fact_Valuations[date] ),
+			            Fact_Valuations[player_id] = p,
+			            Fact_Valuations[date] >= d - 565 && Fact_Valuations[date] <= d - 365,
+			            REMOVEFILTERS ( Fact_Transfers )
+			        )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ValueDate ),
+			        CALCULATE (
+			            MAX ( Fact_Valuations[MarketValue] ),
+			            Fact_Valuations[player_id] = p,
+			            Fact_Valuations[date] = ValueDate,
+			            REMOVEFILTERS ( Fact_Transfers )
+			        )
+			    )
+		dataType: int64
+		formatString: €#,0
+		lineageTag: a1390002-efec-46b1-8d62-e22ead8f102b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value2Y =
+			VAR p = Fact_Transfers[player_id]
+			VAR d = Fact_Transfers[transfer_date]
+			VAR ValueDate =
+			    IF (
+			        Fact_Transfers[FeeType] = "Paid" && d <= DATE ( 2024, 9, 30 ),
+			        CALCULATE (
+			            MAX ( Fact_Valuations[date] ),
+			            Fact_Valuations[player_id] = p,
+			            Fact_Valuations[date] >= d + 460 && Fact_Valuations[date] <= d + 730,
+			            REMOVEFILTERS ( Fact_Transfers )
+			        )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ValueDate ),
+			        CALCULATE (
+			            MAX ( Fact_Valuations[MarketValue] ),
+			            Fact_Valuations[player_id] = p,
+			            Fact_Valuations[date] = ValueDate,
+			            REMOVEFILTERS ( Fact_Transfers )
+			        )
+			    )
+		dataType: int64
+		formatString: €#,0
+		lineageTag: 556edd25-6454-41b0-adfe-7a8af49c648a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueChange12M =
+			IF (
+			    Fact_Transfers[ValueBefore] > 0 && Fact_Transfers[market_value_in_eur] > 0,
+			    DIVIDE ( Fact_Transfers[market_value_in_eur], Fact_Transfers[ValueBefore] )
+			)
+		dataType: double
+		formatString: 0.00
+		lineageTag: bb64bbb1-3369-49a2-b5b5-64564e762c05
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueTrendOrder =
+			VAR x = Fact_Transfers[ValueChange12M]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( x ), 5, x <= 0.9, 1, x <= 1.25, 2, x <= 2, 3, 4 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: affde17d-24ed-4520-8631-30985bbc525c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueTrend = SWITCH ( Fact_Transfers[ValueTrendOrder], 1, "Falling", 2, "Stable", 3, "Rising", 4, "Doubled or more", "No data" )
+		dataType: string
+		lineageTag: 4a3fc0f6-be00-49da-a248-1834d6e2ed98
+		summarizeBy: none
+		sortByColumn: ValueTrendOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value2YPerFee =
+			IF (
+			    NOT ISBLANK ( Fact_Transfers[Value2Y] ) && Fact_Transfers[transfer_fee] > 0,
+			    DIVIDE ( Fact_Transfers[Value2Y], Fact_Transfers[transfer_fee] )
+			)
+		dataType: double
+		formatString: 0.00
+		lineageTag: c4bbe4cc-a202-448c-814b-85593b8a0b0f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Fact_Transfers = m
 		mode: import
 		source =
@@ -311,7 +552,7 @@ table Fact_Transfers
 				    #"Merged Queries" = Table.NestedJoin(Source, {"TransferKey"}, Transfer_Resale, {"TransferKey"}, "Transfer_Resale", JoinKind.LeftOuter),
 				    #"Expanded Transfer_Resale" = Table.ExpandTableColumn(#"Merged Queries", "Transfer_Resale", {"ResaleDays", "ResaleDate", "ResaleFee", "ResaleProfit"}, {"ResaleDays", "ResaleDate", "ResaleFee", "ResaleProfit"}),
 				    #"Merged Queries1" = Table.NestedJoin(#"Expanded Transfer_Resale", {"TransferKey"}, Transfer_Success, {"TransferKey"}, "Transfer_Success", JoinKind.LeftOuter),
-				    #"Expanded Transfer_Success" = Table.ExpandTableColumn(#"Merged Queries1", "Transfer_Success", {"FirstSeason", "MinutesShare2Y", "SuccessFlag"}, {"FirstSeason", "MinutesShare2Y", "SuccessFlag"}),
+				    #"Expanded Transfer_Success" = Table.ExpandTableColumn(#"Merged Queries1", "Transfer_Success", {"FirstSeason", "MinutesShare2Y", "SuccessFlag", "Season1Share", "Season2Share", "Season1Role", "Season1RoleOrder", "Season2Starter"}, {"FirstSeason", "MinutesShare2Y", "SuccessFlag", "Season1Share", "Season2Share", "Season1Role", "Season1RoleOrder", "Season2Starter"}),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Transfer_Success",{{"transfer_date", type date}, {"ResaleDate", type date}})
 				in
 				    #"Changed Type"

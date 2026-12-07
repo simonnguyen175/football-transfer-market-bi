@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "c317c40f5d304c96aa22",
   "position": {
-    "x": 40,
-    "y": 380,
-    "z": 3000,
-    "height": 110,
-    "width": 300,
-    "tabOrder": 3000
+    "x": 24,
+    "y": 397,
+    "z": 5000,
+    "height": 124,
+    "width": 290,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,12 +28,28 @@
               },
               "queryRef": "Dim_Player.CurrentMarketValue",
               "nativeQueryRef": "CurrentMarketValue",
+              "displayName": "Market value",
               "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Between'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

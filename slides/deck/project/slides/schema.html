@@ -1,0 +1,18 @@
+<section id="schema" class="shot">
+<div class="head">
+<p class="eyebrow">Mô hình dữ liệu</p>
+<h2>Constellation Schema</h2>
+</div>
+<div class="schema-row">
+<img src="/_blob/dfdb2b08c046245df39a6ba27e876e3c" alt="Sơ đồ mô hình: 4 bảng Fact và 5 bảng Dim trong Power BI Model view">
+<div class="side">
+<p><b>4 bảng Fact</b> dùng chung <b>5 bảng Dim</b>: Player, Club, Competition, Season, Date</p>
+<p><b>Fact_Transfers:</b> mỗi dòng là 1 thương vụ</p>
+<p><b>Fact_Appearances:</b> cầu thủ × CLB × mùa</p>
+<p><b>Fact_ClubSeason:</b> CLB × mùa (điểm, hiệu số)</p>
+<p><b>Fact_Valuations:</b> lịch sử định giá</p>
+<p>Fact_Transfers nối Dim_Club 2 lần: CLB mua (active) và CLB bán (inactive, gọi bằng USERELATIONSHIP)</p>
+</div>
+</div>
+<aside>Bảng _Measures chứa 23 measure, chia thư mục theo trang. Bảng ẩn Player_Season (cầu thủ × mùa) dùng để tra vai trò của cầu thủ ở mùa trước khi chuyển.</aside>
+</section>

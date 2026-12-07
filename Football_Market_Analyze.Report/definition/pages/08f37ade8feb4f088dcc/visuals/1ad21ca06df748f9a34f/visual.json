@@ -1,0 +1,55 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "1ad21ca06df748f9a34f",
+  "visual": {
+    "visualType": "slicer",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Transfers"
+                    }
+                  },
+                  "Property": "SourceLeague"
+                }
+              },
+              "queryRef": "Fact_Transfers.SourceLeague",
+              "nativeQueryRef": "SourceLeague",
+              "displayName": "Source league",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "position": {
+    "x": 24,
+    "y": 491,
+    "z": 6000,
+    "height": 110,
+    "width": 290,
+    "tabOrder": 6000
+  }
+}

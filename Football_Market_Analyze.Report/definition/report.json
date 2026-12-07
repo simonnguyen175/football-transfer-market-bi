@@ -9,6 +9,15 @@
         "page": "2.3.1"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "TransferMarket2026120501.json",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -35,6 +44,27 @@
           "name": "Fluent2-CY26SU08",
           "path": "BaseThemes/Fluent2-CY26SU08.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "TransferMarket2026120501.json",
+          "path": "TransferMarket2026120501.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "PitchSidebar2026120501.png",
+          "path": "PitchSidebar2026120501.png",
+          "type": "Image"
+        },
+        {
+          "name": "PitchHeader2026120501.png",
+          "path": "PitchHeader2026120501.png",
+          "type": "Image"
         }
       ]
     }

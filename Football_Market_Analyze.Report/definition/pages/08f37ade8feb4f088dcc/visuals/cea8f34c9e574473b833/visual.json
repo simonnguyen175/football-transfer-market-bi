@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "cea8f34c9e574473b833",
   "position": {
-    "x": 1135,
-    "y": 290,
-    "z": 8000,
-    "height": 760,
-    "width": 745,
-    "tabOrder": 8000
+    "x": 1126,
+    "y": 263,
+    "z": 14000,
+    "height": 793,
+    "width": 770,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "lineChart",
@@ -74,7 +74,29 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257DE0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Median Market Value"
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [
@@ -118,6 +140,78 @@
                   "Right": {
                     "Literal": {
                       "Value": "2020L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "43406378ebe240568fd2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Valuations"
+              }
+            },
+            "Property": "Age"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "Fact_Valuations",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "And": {
+                  "Left": {
+                    "Comparison": {
+                      "ComparisonKind": 2,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "f"
+                            }
+                          },
+                          "Property": "Age"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "16L"
+                        }
+                      }
+                    }
+                  },
+                  "Right": {
+                    "Comparison": {
+                      "ComparisonKind": 4,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "f"
+                            }
+                          },
+                          "Property": "Age"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "38L"
+                        }
+                      }
                     }
                   }
                 }

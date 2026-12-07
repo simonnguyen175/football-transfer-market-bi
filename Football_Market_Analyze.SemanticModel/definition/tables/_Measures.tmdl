@@ -67,27 +67,27 @@ table _Measures
 
 	measure 'Eligible Deals' = CALCULATE ( [Deals], NOT ISBLANK ( Fact_Transfers[SuccessFlag] ) )
 		formatString: #,0
-		displayFolder: 4. Deal Success
+		displayFolder: 4. Player Selection
 		lineageTag: e4ff48a5-b913-4a9b-9026-be0e026f83c2
 
 	measure 'Success Rate' = DIVIDE ( CALCULATE ( [Deals], Fact_Transfers[SuccessFlag] = TRUE () ), [Eligible Deals] )
 		formatString: 0.0%
-		displayFolder: 4. Deal Success
+		displayFolder: 4. Player Selection
 		lineageTag: b97eb3dd-ec5a-4b91-aded-d0d87a6936f7
 
 	measure 'Median Resale Profit' = MEDIAN ( Fact_Transfers[ResaleProfit] )
 		formatString: €#,0
-		displayFolder: 4. Deal Success
+		displayFolder: 5. Spending
 		lineageTag: e89da751-f72b-4c34-9f62-84c53e84d8eb
 
 	measure Players = CALCULATE ( COUNTROWS ( Dim_Player ), NOT ISBLANK ( Dim_Player[Player Score] ) )
 		formatString: #,0
-		displayFolder: 5. Player Finder
+		displayFolder: 6. Player Finder
 		lineageTag: 4a117b31-f495-4e1c-b4f7-daad4911e262
 
 	measure 'Median Current Value' = CALCULATE ( MEDIAN ( Dim_Player[CurrentMarketValue] ), NOT ISBLANK ( Dim_Player[Player Score] ) )
 		formatString: €#,0
-		displayFolder: 5. Player Finder
+		displayFolder: 6. Player Finder
 		lineageTag: ba5a081d-3988-49d1-bd37-beab3aba1ec1
 
 	measure 'Expiring Contracts' =
@@ -98,7 +98,7 @@ table _Measures
 			    Dim_Player[ContractMonthsLeft] < 18
 			)
 		formatString: #,0
-		displayFolder: 5. Player Finder
+		displayFolder: 6. Player Finder
 		lineageTag: 966107d6-4b3a-4037-a559-30a34c5edec6
 
 	measure 'Position Rank' =
@@ -106,7 +106,7 @@ table _Measures
 			VAR CurPos = SELECTEDVALUE ( Dim_Player[position] )
 			VAR Pool =
 			    FILTER (
-			        ALLSELECTED ( Dim_Player[player_id], Dim_Player[position], Dim_Player[Player Score] ),
+			        ALLSELECTED ( Dim_Player ),
 			        Dim_Player[position] = CurPos && NOT ISBLANK ( Dim_Player[Player Score] )
 			    )
 			RETURN
@@ -115,7 +115,7 @@ table _Measures
 			        RANKX ( Pool, Dim_Player[Player Score], CurScore, DESC, DENSE )
 			    )
 		formatString: #,0
-		displayFolder: 5. Player Finder
+		displayFolder: 6. Player Finder
 		lineageTag: e820a4e9-71b4-40ce-bf2e-cd90436e3c06
 
 	measure 'Success Rate by Seller League' =
@@ -126,6 +126,34 @@ table _Measures
 		formatString: 0.0%
 		displayFolder: 2. Where and When
 		lineageTag: 5c0e8f2a-3b71-4d9e-a6c4-81f2d7e09b13
+
+	measure 'Cost per Starter' =
+			DIVIDE (
+			    CALCULATE ( [Total Spend], NOT ISBLANK ( Fact_Transfers[SuccessFlag] ) ),
+			    CALCULATE ( [Deals], Fact_Transfers[SuccessFlag] = TRUE (), Fact_Transfers[FeeType] = "Paid" )
+			)
+		formatString: €#,0
+		displayFolder: 4. Player Selection
+		lineageTag: c772e25a-3d5f-44b5-9434-f03c67785bc9
+
+	measure 'Spend on Non-Starters %' =
+			VAR KnownOutcome = CALCULATE ( [Total Spend], NOT ISBLANK ( Fact_Transfers[SuccessFlag] ) )
+			VAR OnStarters = CALCULATE ( [Total Spend], Fact_Transfers[SuccessFlag] = TRUE () )
+			RETURN
+			    DIVIDE ( KnownOutcome - OnStarters, KnownOutcome )
+		formatString: 0.0%
+		displayFolder: 5. Spending
+		lineageTag: 0c1960ab-f30d-4765-a567-102550eca181
+
+	measure 'Second-Season Starter Rate' = DIVIDE ( CALCULATE ( [Deals], Fact_Transfers[Season2Starter] = TRUE () ), [Eligible Deals] )
+		formatString: 0.0%
+		displayFolder: 5. Spending
+		lineageTag: 5954c6f4-b64a-4d2c-863d-bfc4cf9b521f
+
+	measure 'Value Kept after 2 Years' = MEDIAN ( Fact_Transfers[Value2YPerFee] )
+		formatString: 0.00
+		displayFolder: 5. Spending
+		lineageTag: 94f08061-4b7a-4e56-a6b0-b42af08f2841
 
 	column Value
 		dataType: int64

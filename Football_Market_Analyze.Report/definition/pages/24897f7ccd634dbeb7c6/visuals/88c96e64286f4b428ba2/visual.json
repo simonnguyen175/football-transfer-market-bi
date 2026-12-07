@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "88c96e64286f4b428ba2",
   "position": {
-    "x": 370,
-    "y": 120,
-    "z": 3000,
-    "height": 150,
-    "width": 490,
-    "tabOrder": 3000
+    "x": 338,
+    "y": 125,
+    "z": 5000,
+    "height": 120,
+    "width": 507,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -33,6 +33,39 @@
         }
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ad552f5386a500be85a9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Spend"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

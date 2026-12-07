@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "c9d9a87c765846d0bc05",
   "position": {
-    "x": 370,
-    "y": 290,
-    "z": 6000,
-    "height": 760,
-    "width": 745,
-    "tabOrder": 6000
+    "x": 338,
+    "y": 263,
+    "z": 11000,
+    "height": 793,
+    "width": 770,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -28,7 +28,8 @@
               },
               "queryRef": "Dim_Season.SeasonLabel",
               "nativeQueryRef": "SeasonLabel",
-              "active": true
+              "active": true,
+              "displayName": "Season"
             }
           ]
         },
@@ -50,7 +51,61 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Season"
+                  }
+                },
+                "Property": "SeasonLabel"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257DE0'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#257DE0'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Total Spend"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -75,5 +130,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8d03d1dcc30ff2de0bc9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Season"
+              }
+            },
+            "Property": "SeasonLabel"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "96dc4f4f258c117f93f9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Spend"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

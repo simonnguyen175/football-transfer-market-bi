@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "fd5ab47c68a5413f87d1",
   "position": {
-    "x": 1135,
-    "y": 290,
-    "z": 7000,
-    "height": 760,
-    "width": 745,
-    "tabOrder": 7000
+    "x": 1126,
+    "y": 263,
+    "z": 12000,
+    "height": 262,
+    "width": 770,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -28,7 +28,8 @@
               },
               "queryRef": "Fact_Transfers.BuyerTier",
               "nativeQueryRef": "BuyerTier",
-              "active": true
+              "active": true,
+              "displayName": "Buying tier"
             }
           ]
         },
@@ -47,7 +48,8 @@
               },
               "queryRef": "Fact_Transfers.SellerTier",
               "nativeQueryRef": "SellerTier",
-              "active": true
+              "active": true,
+              "displayName": "Selling tier"
             }
           ]
         },
@@ -70,6 +72,107 @@
           ]
         }
       }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Total Spend"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "180D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Transfers.SellerTier"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "138D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Total Spend"
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [
@@ -94,5 +197,51 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "46d3db1a10ef4bd1d154",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Transfers"
+              }
+            },
+            "Property": "BuyerTier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "967df69123e7fddd7564",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Transfers"
+              }
+            },
+            "Property": "SellerTier"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5375f51ac20c012e75ec",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Spend"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

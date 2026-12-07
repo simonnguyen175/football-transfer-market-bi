@@ -75,12 +75,13 @@ expression Transfers_Clean =
 		    #"Added Custom" = Table.AddColumn(#"Changed Type", "AgeAtTransfer", each Number.RoundDown(Duration.Days([transfer_date] - [date_of_birth]) / 365.25), Int64.Type),
 		    #"Added Conditional Column2" = Table.AddColumn(#"Added Custom", "AgeGroup", each if [AgeAtTransfer] = null then "Unknown" else if [AgeAtTransfer] <= 20 then "≤ 20" else if [AgeAtTransfer] <= 24 then "21–24" else if [AgeAtTransfer] <= 28 then "25–28" else "≥ 29", type text),
 		    #"Added Conditional Column3" = Table.AddColumn(#"Added Conditional Column2", "AgeGroupOrder", each if [AgeGroup] = "≤ 20" then 1 else if [AgeGroup] = "21–24" then 2 else if [AgeGroup] = "25–28" then 3 else if [AgeGroup] = "≥ 29" then 4 else 5, Int64.Type),
-		    #"Added Conditional Column4" = Table.AddColumn(#"Added Conditional Column3", "FeeBand", each if [FeeType] <> "Paid" then "Free / undisclosed" else if [transfer_fee] < 10000000 then "< €10m" else if [transfer_fee] < 30000000 then "€10–30m" else if [transfer_fee] < 60000000 then "€30–60m" else if [transfer_fee] < 100000000 then "€60–100m" else "≥ €100m", type text),
-		    #"Added Conditional Column5" = Table.AddColumn(#"Added Conditional Column4", "FeeBandOrder", each if [FeeBand] = "< €10m" then 1 else if [FeeBand] = "€10–30m" then 2 else if [FeeBand] = "€30–60m" then 3 else if [FeeBand] = "€60–100m" then 4 else if [FeeBand] = "≥ €100m" then 5 else 6, Int64.Type),
+		    #"Added Conditional Column4" = Table.AddColumn(#"Added Conditional Column3", "FeeBand", each if [FeeType] = "Free" then "Free" else if [FeeType] = "Undisclosed" then "Undisclosed" else if [transfer_fee] < 10000000 then "< €10m" else if [transfer_fee] < 30000000 then "€10–30m" else if [transfer_fee] < 60000000 then "€30–60m" else if [transfer_fee] < 100000000 then "€60–100m" else "≥ €100m", type text),
+		    #"Added Conditional Column5" = Table.AddColumn(#"Added Conditional Column4", "FeeBandOrder", each if [FeeBand] = "< €10m" then 1 else if [FeeBand] = "€10–30m" then 2 else if [FeeBand] = "€30–60m" then 3 else if [FeeBand] = "€60–100m" then 4 else if [FeeBand] = "≥ €100m" then 5 else if [FeeBand] = "Free" then 6 else 7, Int64.Type),
 		    #"Replaced Value1" = Table.ReplaceValue(#"Added Conditional Column5","Missing","Unknown",Replacer.ReplaceValue,{"position"}),
-		    #"Removed Columns2" = Table.RemoveColumns(#"Replaced Value1",{"transfer_season", "SellerSeason", "date_of_birth"})
+		    #"Removed Columns2" = Table.RemoveColumns(#"Replaced Value1",{"transfer_season", "SellerSeason", "date_of_birth"}),
+		    #"Added Conditional Column6" = Table.AddColumn(#"Removed Columns2", "SourceLeague", each if [SellerLeague] = null then "Other league" else if [SellerLeague] = [BuyerLeague] then "Same league" else "Other league", type text)
 		in
-		    #"Removed Columns2"
+		    #"Added Conditional Column6"
 	lineageTag: 01b7c6a0-c810-4f2e-81e9-bee5d5a20c74
 
 	annotation PBI_NavigationStepName = Navigation
@@ -134,12 +135,17 @@ expression Transfer_Success =
 		    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"player_id", "to_club_id"}, Fact_Appearances, {"player_id", "club_id"}, "Fact_Appearances", JoinKind.LeftOuter),
 		    #"Expanded Fact_Appearances" = Table.ExpandTableColumn(#"Merged Queries", "Fact_Appearances", {"season", "MinutesShare"}, {"season", "MinutesShare"}),
 		    #"Added Custom1" = Table.AddColumn(#"Expanded Fact_Appearances", "ShareInWindow", each if [season] <> null and [season] >= [FirstSeason] and [season] <= [FirstSeason] + 1 then [MinutesShare] else 0, type number),
-		    #"Grouped Rows" = Table.Group(#"Added Custom1", {"TransferKey", "FirstSeason"}, {{"ShareSum", each List.Sum([ShareInWindow]), type number}}),
+		    #"Added Custom4" = Table.AddColumn(#"Added Custom1", "Share1", each if [season] = [FirstSeason] then [MinutesShare] else 0, type number),
+		    #"Added Custom5" = Table.AddColumn(#"Added Custom4", "Share2", each if [season] = [FirstSeason] + 1 then [MinutesShare] else 0, type number),
+		    #"Grouped Rows" = Table.Group(#"Added Custom5", {"TransferKey", "FirstSeason"}, {{"ShareSum", each List.Sum([ShareInWindow]), type number}, {"Season1Share", each List.Sum([Share1]), type number}, {"Season2Share", each List.Sum([Share2]), type number}}),
 		    #"Added Custom2" = Table.AddColumn(#"Grouped Rows", "MinutesShare2Y", each [ShareSum] / 2, type number),
 		    #"Added Custom3" = Table.AddColumn(#"Added Custom2", "SuccessFlag", each [MinutesShare2Y] >= 0.5, type logical),
-		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom3",{"ShareSum"})
+		    #"Removed Columns" = Table.RemoveColumns(#"Added Custom3",{"ShareSum"}),
+		    #"Added Conditional Column" = Table.AddColumn(#"Removed Columns", "Season1Role", each if [Season1Share] = null then "< 25%" else if [Season1Share] >= 0.5 then "≥ 50%" else if [Season1Share] >= 0.25 then "25–50%" else "< 25%", type text),
+		    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "Season1RoleOrder", each if [Season1Role] = "< 25%" then 1 else if [Season1Role] = "25–50%" then 2 else 3, Int64.Type),
+		    #"Added Custom6" = Table.AddColumn(#"Added Conditional Column1", "Season2Starter", each [Season2Share] <> null and [Season2Share] >= 0.5, type logical)
 		in
-		    #"Removed Columns"
+		    #"Added Custom6"
 	lineageTag: 6edde819-dc6a-438d-9abc-757dde00e76e
 
 	annotation PBI_NavigationStepName = Navigation

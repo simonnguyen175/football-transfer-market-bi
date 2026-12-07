@@ -37,7 +37,7 @@ Mỗi trang cùng một khuôn: tiêu đề + câu hỏi ở trên, slicer bên 
 | 5. Player Finder | Players | số cầu thủ có điểm | Cỡ danh sách sau khi lọc |
 | | Median Current Value | trung vị giá trị hiện tại | Mặt bằng giá của danh sách |
 | | Expiring Contracts | cầu thủ còn 0–17 tháng hợp đồng | Mua rẻ hoặc chiêu mộ tự do |
-| | Position Rank | `RANKX` trong cùng vị trí, theo danh sách đang lọc | Hạng của cầu thủ trong vị trí đó |
+| | Position Rank | `RANKX` trong cùng vị trí, theo danh sách đang lọc (`ALLSELECTED ( Dim_Player )`, sửa 2026-12-05, xem WEEK7.md) | Hạng của cầu thủ trong vị trí đó |
 
 ## Điểm cầu thủ (`Dim_Player[Player Score]`, cột tính bằng DAX)
 

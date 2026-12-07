@@ -34,6 +34,7 @@ ref table Dim_Club
 ref table Dim_Player
 ref table Dim_Competition
 ref table _Measures
+ref table Player_Season
 
 ref cultureInfo en-US
 

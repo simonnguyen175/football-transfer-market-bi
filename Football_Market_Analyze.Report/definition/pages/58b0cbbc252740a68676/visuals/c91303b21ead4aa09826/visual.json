@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "c91303b21ead4aa09826",
+  "visual": {
+    "visualType": "card",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Success Rate"
+                }
+              },
+              "queryRef": "_Measures.Success Rate",
+              "nativeQueryRef": "Success Rate",
+              "displayName": "Signings that became starters"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "position": {
+    "x": 968,
+    "y": 125,
+    "z": 7000,
+    "height": 120,
+    "width": 454,
+    "tabOrder": 7000
+  }
+}

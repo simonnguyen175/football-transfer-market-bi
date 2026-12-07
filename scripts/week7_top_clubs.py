@@ -1,5 +1,5 @@
 """Tuần 7 – số liệu cho khuyến nghị theo bối cảnh:
-giám đốc thể thao của một CLB top đầu (Top 5 giải), ngân sách hè tối đa €100 triệu.
+giám đốc thể thao của một CLB top đầu (Top 5 giải); câu hỏi lớn: tiền có mua được chiến thắng?
 Phạm vi phân tích: mùa 2020/21–2025/26 (lọc ở báo cáo; model vẫn giữ 2015–2025).
 Chạy: python scripts/week7_top_clubs.py [năm bắt đầu, mặc định 2020]
 """
@@ -41,7 +41,7 @@ print(f"\n[T0] top-club buys: deals {len(T):,}, paid {len(paidT):,}, spend €{p
 print(f"     success: top clubs {rate(TE)} | market {rate(E)}")
 print("     by fee type:", by(TE, "FeeType"))
 
-# [T1] fee band (paid) – how to split €100m
+# [T1] fee band (paid) – does a higher fee buy more certainty?
 BANDS = ["< €10m", "€10–30m", "€30–60m", "€60–100m", "≥ €100m"]
 for d in (T, TE):
     d.loc[:, "FeeBand"] = pd.cut(d.transfer_fee, [0, 10e6, 30e6, 60e6, 100e6, 1e12], right=False, labels=BANDS).astype(str)
@@ -98,7 +98,7 @@ print(f"\n[T6] top clubs – points, spend, net spend ({START}-2025):")
 print(c.sort_values("Net_m", ascending=False)[["Club", "League", "Points", "PPG", "Spend_m", "Net_m", "PtsPerEm"]].to_string())
 print("     corr(net spend, PPG) =", round(c.Net_m.corr(c.PPG), 2), "| corr(spend, PPG) =", round(c.Spend_m.corr(c.PPG), 2))
 
-# [T7] shortlist within budget: scored players, value €15-100m, age <= 28, not already at a top club
+# [T7] shortlist: scored players, value €15-100m, age <= 28, not already at a top club
 cur_top = set(c.Club)
 S = pl[pl.Score.notna() & pl.market_value_in_eur.between(15e6, 100e6) & (pl.AgeNow <= 28)].copy()
 S["AtTopClub"] = S.current_club_id.isin(TOP)
@@ -113,3 +113,129 @@ for pos in ["Attack", "Midfield", "Defender", "Goalkeeper"]:
 ex = S[S.Expiring & ~S.AtTopClub].nlargest(6, "Score")
 print("  expiring (<18 mo): " + "; ".join(f"{r['name']} ({r.position}, {int(r.AgeNow)}, {r.current_club_name}, "
                                           f"€{r.market_value_in_eur / 1e6:.0f}m, {r.Score})" for _, r in ex.iterrows()))
+
+# ---------------- extra recommendations (added 2026-12-05)
+# [T8] role at the old club = share of league minutes in the season before the move (all clubs that season)
+form = pa.assign(ClubMin=pa.Matches * 90).groupby(["player_id", "season"]).agg(
+    Min=("Minutes", "sum"), ClubMin=("ClubMin", "sum")).reset_index()
+form["PrevShare"] = np.minimum(form.Min / form.ClubMin, 1)
+form["SeasonYear"] = form.season + 1
+T = T.merge(form[["player_id", "SeasonYear", "PrevShare"]], on=["player_id", "SeasonYear"], how="left")
+ROLES = ["< 25% / no data", "25–50%", "50–75%", "≥ 75%"]
+T["PrevRole"] = np.select([T.PrevShare.isna() | (T.PrevShare < .25), T.PrevShare < .5, T.PrevShare < .75],
+                          ROLES[:3], ROLES[3])
+TE = T[T.SuccessFlag.notna()].copy()
+TE["SuccessFlag"] = TE.SuccessFlag.astype(bool)
+print("\n[T8] success by league minutes share in the season before the move (top clubs):", by(TE, "PrevRole", ROLES))
+print("     median fee/value:", T.groupby("PrevRole").FeeToValueRatio.median().round(2).to_dict())
+for a in AGES:
+    d = TE[TE.AgeGroup == a]
+    print(f"     {a}: >= 50% before {rate(d[d.PrevShare >= .5])} | < 50% / no data {rate(d[~(d.PrevShare >= .5)])}")
+
+# [T9] window: page 2 cards (fee/value over all paid deals, success over eligible deals) + month inside the summer
+for w in ["Summer", "Winter"]:
+    print(f"\n[T9] {w}: median fee/value {T[T.TransferWindow == w].FeeToValueRatio.median():.2f}, "
+          f"success {rate(TE[TE.TransferWindow == w])}", end="")
+P = TE[TE.FeeType == "Paid"].copy()
+_mo = P.transfer_date.dt.month
+P["Timing"] = np.select([_mo.isin([6, 7]), _mo == 8, _mo == 9, P.TransferWindow == "Winter"],
+                        ["Jun–Jul", "Aug", "Sep", "Winter"], "Other")
+print("\n     paid deals by month:", by(P, "Timing", ["Jun–Jul", "Aug", "Sep", "Winter"]))
+print("     paid fee/value by month:", P.groupby("Timing").FeeToValueRatio.median().round(2).to_dict())
+
+# [T10] free agents vs paid signings
+print("\n[T10] free vs paid by age (top clubs):")
+for a in AGES:
+    print(f"     {a}: free {rate(TE[(TE.FeeType == 'Free') & (TE.AgeGroup == a)])} | "
+          f"paid {rate(TE[(TE.FeeType == 'Paid') & (TE.AgeGroup == a)])}")
+fs = TE[(TE.FeeType == "Free") & TE.SuccessFlag & (TE.Age >= 23)].merge(pl[["player_id", "name"]], on="player_id")
+print("     free signings (age >= 23) who became starters: " + "; ".join(
+    f"{r['name']} ({club_name[r.to_club_id]})" for _, r in fs.nlargest(10, "market_value_in_eur").iterrows()))
+
+# [T11] number of paid signings vs league points (page 3 table)
+c = c.join(T[T.FeeType == "Paid"].groupby("to_club_id").size().rename("PaidDeals"))
+print(f"\n[T11] paid deals per top club vs PPG: corr {c.PaidDeals.corr(c.PPG):.2f}")
+print(c.sort_values("PaidDeals")[["Club", "PaidDeals", "Points", "PPG"]].to_string())
+
+# [T12] the rules together: starter before (>= 50%), age 21–28, summer window
+rules = (TE.PrevShare >= .5) & TE.Age.between(21, 28) & (TE.TransferWindow == "Summer")
+print(f"\n[T12] starter before + age 21–28 + summer: {rate(TE[rules])} | the rest {rate(TE[~rules])}")
+
+# ---------------- spending and player-selection findings (added 2026-12-05, hypotheses taken from press analysis)
+PD = T[T.FeeType == "Paid"]
+PE = TE[TE.FeeType == "Paid"].copy()
+
+# [T13] age economics: price premium, cost per starter, market value 2 years later
+ae = PD.groupby("AgeGroup").agg(PaidDeals=("TransferKey", "size"), FeeToValue=("FeeToValueRatio", "median"),
+                                Spend_bn=("transfer_fee", lambda s: s.sum() / 1e9)).loc[AGES]
+ce = PE.groupby("AgeGroup").agg(Hit=("SuccessFlag", "mean"), Spend=("transfer_fee", "sum"),
+                                Starters=("SuccessFlag", "sum"))
+ae["Hit"] = ce.Hit
+ae["CostPerStarter_m"] = ce.Spend / ce.Starters / 1e6
+val = rd("player_valuations", usecols=["player_id", "date", "market_value_in_eur"])
+val["date"] = pd.to_datetime(val.date)
+val = val.sort_values("date")
+D2 = PD[PD.transfer_date <= "2024-09-30"].assign(t2=lambda d: d.transfer_date + pd.Timedelta(days=730)).sort_values("t2")
+D2 = pd.merge_asof(D2, val.rename(columns={"market_value_in_eur": "Value2Y", "date": "vdate"}), left_on="t2",
+                   right_on="vdate", by="player_id", direction="backward", tolerance=pd.Timedelta(days=270))
+D2 = D2[D2.Value2Y.notna()].assign(Keep=lambda d: d.Value2Y / d.transfer_fee)
+ae["Value2Y_per_fee"] = D2.groupby("AgeGroup").Keep.median()
+print("\n[T13] age economics (top clubs, paid): fee/value, hit rate, € per starter, value 2 years later / fee")
+print(ae.round(2).to_string())
+print("     fee >= €30m, value 2 years later / fee:",
+      D2[D2.transfer_fee >= 30e6].groupby("AgeGroup").Keep.agg(["size", "median"]).round(2).to_dict("index"))
+print("     value 2 years later / fee by outcome:", D2[D2.SuccessFlag.notna()].groupby("SuccessFlag").Keep.median().round(2).to_dict())
+
+# [T14] top clubs as sellers: what the market pays by age at sale
+SL = tr[tr.from_club_id.isin(TOP)]
+sg = SL[SL.FeeType == "Paid"].groupby("AgeGroup").agg(Sales=("TransferKey", "size"), FeeToValue=("FeeToValueRatio", "median")).loc[AGES]
+sg["ShareWithFee"] = SL[~SL.IsLoanLike].assign(p=lambda d: d.FeeType == "Paid").groupby("AgeGroup").p.mean()
+print("\n[T14] top clubs selling, by age at sale:"); print(sg.round(2).to_string())
+
+# [T15] first season -> second season (paid signings)
+j = PE[["TransferKey", "player_id", "to_club_id", "FirstSeason"]].merge(
+    pa[["player_id", "club_id", "season", "MinutesShare"]].rename(columns={"club_id": "to_club_id"}), on=["player_id", "to_club_id"], how="left")
+PE["S1"] = PE.TransferKey.map(j[j.season == j.FirstSeason].groupby("TransferKey").MinutesShare.sum()).fillna(0)
+PE["S2"] = PE.TransferKey.map(j[j.season == j.FirstSeason + 1].groupby("TransferKey").MinutesShare.sum()).fillna(0)
+print("\n[T15] paid signings: minutes share in season 1 -> starter (>= 50%) in season 2")
+for lab, d in [(">= 50%", PE[PE.S1 >= .5]), ("25–50%", PE[(PE.S1 >= .25) & (PE.S1 < .5)]), ("< 25%", PE[PE.S1 < .25])]:
+    print(f"     season 1 {lab}: n={len(d)}, starter in season 2 {(d.S2 >= .5).mean():.1%}, no league minutes in season 2 {(d.S2 == 0).mean():.1%}")
+
+# [T16] hype: market value change in the 12 months before the move (paid)
+H = PE.assign(t0=lambda d: d.transfer_date - pd.Timedelta(days=365)).sort_values("t0")
+H = pd.merge_asof(H, val.rename(columns={"market_value_in_eur": "ValueBefore", "date": "vdate"}), left_on="t0",
+                  right_on="vdate", by="player_id", direction="backward", tolerance=pd.Timedelta(days=200))
+H = H[H.ValueBefore.notna() & (H.market_value_in_eur > 0)]
+H["Trend"] = pd.cut(H.market_value_in_eur / H.ValueBefore, [0, 0.9, 1.25, 2, 99],
+                    labels=["falling (< 0.9x)", "stable", "rising (1.25–2x)", "doubled or more"])
+print("\n[T16] value trend in the 12 months before the move (paid):")
+print(H.groupby("Trend", observed=True).agg(n=("SuccessFlag", "size"), Hit=("SuccessFlag", "mean"),
+                                            FeeToValue=("FeeToValueRatio", "median"), MedianAge=("Age", "median")).round(3).to_string())
+
+# [T17] goals need minutes: attackers and midfielders, previous season (>= 450 minutes)
+fm = pa.groupby(["player_id", "season"]).agg(M=("Minutes", "sum"), G=("Goals", "sum"), A=("Assists", "sum")).reset_index()
+fm["GA90"] = (fm.G + fm.A) * 90 / fm.M.where(fm.M >= 450)
+fm["SeasonYear"] = fm.season + 1
+AM = PE[PE.position.isin(["Attack", "Midfield"])].merge(fm[["player_id", "SeasonYear", "GA90"]], on=["player_id", "SeasonYear"], how="left")
+AM = AM[AM.GA90.notna()]
+AM["HighOutput"] = AM.GA90 >= AM.GA90.quantile(2 / 3)
+AM["Starter"] = AM.PrevShare >= .6
+print("\n[T17] attackers + midfielders (paid): top-third goals+assists per 90 x starter (>= 60% of minutes) last season")
+print(AM.groupby(["HighOutput", "Starter"]).agg(n=("SuccessFlag", "size"), Hit=("SuccessFlag", "mean"),
+                                                 MedianFee_m=("transfer_fee", lambda s: s.median() / 1e6)).round(3).to_string())
+
+# [T18] source ladder: how close is the selling club to the buyer?
+PE["Ladder"] = np.where(PE.from_club_id.isin(TOP), "1 other top club", np.where(PE.SellerLeague == PE.BuyerLeague, "2 same league",
+                np.where(PE.SellerTier == "Top 5", "3 other Top-5 league", np.where(PE.SellerTier == "Selling League", "4 selling league", "5 other league"))))
+print("\n[T18] source ladder (paid):")
+print(PE.groupby("Ladder").agg(n=("SuccessFlag", "size"), Hit=("SuccessFlag", "mean"), FeeToValue=("FeeToValueRatio", "median")).round(3).to_string())
+same = PE.SellerLeague == PE.BuyerLeague
+print(f"     same league {rate(PE[same])} | other league {rate(PE[~same])}; all deals: same {rate(TE[TE.SellerLeague == TE.BuyerLeague])} | other {rate(TE[TE.SellerLeague != TE.BuyerLeague])}")
+
+# shortlist check against the new rules
+for nm in ["Christoph Baumgartner", "Adrien Truffert"]:
+    r = pl[pl.name == nm].iloc[0]
+    vv = val[val.player_id == r.player_id]
+    before = vv[vv.date <= CUTOFF - pd.Timedelta(days=365)].market_value_in_eur.iloc[-1]
+    print(f"     {nm}: value now €{r.market_value_in_eur / 1e6:.0f}m, 12 months ago €{before / 1e6:.0f}m, "
+          f"minutes share 2025/26 {min(r.Minutes / r.ClubMinutes, 1):.0%}, G+A {int(r.Goals + r.Assists)}")

@@ -83,7 +83,7 @@ table Dim_Player
 
 	column CurrentMarketValue
 		dataType: int64
-		formatString: 0
+		formatString: €#,0
 		lineageTag: 924924e1-eb90-4efb-960a-2c6ff66c8aa3
 		summarizeBy: sum
 		sourceColumn: CurrentMarketValue
@@ -183,6 +183,55 @@ table Dim_Player
 		summarizeBy: none
 
 		annotation SummarizationSetBy = User
+
+	column 'Minutes Share' = IF ( NOT ISBLANK ( Dim_Player[LastSeasonMinutes] ), MIN ( DIVIDE ( Dim_Player[LastSeasonMinutes], Dim_Player[LastSeasonClubMinutes] ), 1 ) )
+		dataType: double
+		formatString: 0%
+		lineageTag: 522055cf-115f-4f32-8796-74f0967bfceb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column ValueBefore =
+			VAR p = Dim_Player[player_id]
+			VAR ValueDate =
+			    IF (
+			        NOT ISBLANK ( Dim_Player[LastSeasonMinutes] ),
+			        CALCULATE (
+			            MAX ( Fact_Valuations[date] ),
+			            Fact_Valuations[player_id] = p,
+			            Fact_Valuations[date] <= DATE ( 2025, 11, 22 ),
+			            REMOVEFILTERS ( Dim_Player )
+			        )
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( ValueDate ),
+			        CALCULATE (
+			            MAX ( Fact_Valuations[MarketValue] ),
+			            Fact_Valuations[player_id] = p,
+			            Fact_Valuations[date] = ValueDate,
+			            REMOVEFILTERS ( Dim_Player )
+			        )
+			    )
+		dataType: int64
+		formatString: €#,0
+		lineageTag: a7ae7b8e-ab70-481b-8899-01636696b774
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueChange12M =
+			IF (
+			    Dim_Player[ValueBefore] > 0 && NOT ISBLANK ( Dim_Player[CurrentMarketValue] ),
+			    DIVIDE ( Dim_Player[CurrentMarketValue], Dim_Player[ValueBefore] )
+			)
+		dataType: double
+		formatString: 0.00
+		lineageTag: 62e5fcb0-c898-4645-a9cb-9a44f3b425be
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
 
 	partition Dim_Player = m
 		mode: import

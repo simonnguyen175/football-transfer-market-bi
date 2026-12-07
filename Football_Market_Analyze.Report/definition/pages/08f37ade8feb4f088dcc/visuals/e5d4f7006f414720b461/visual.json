@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "e5d4f7006f414720b461",
   "position": {
-    "x": 880,
-    "y": 120,
-    "z": 5000,
-    "height": 150,
-    "width": 490,
-    "tabOrder": 5000
+    "x": 863,
+    "y": 125,
+    "z": 9000,
+    "height": 120,
+    "width": 507,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -34,5 +34,23 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2fd1a2dae6618e883a80",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Success Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

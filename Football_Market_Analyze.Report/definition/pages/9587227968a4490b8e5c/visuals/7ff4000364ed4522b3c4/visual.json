@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "7ff4000364ed4522b3c4",
   "position": {
-    "x": 40,
-    "y": 510,
-    "z": 8000,
-    "height": 110,
-    "width": 300,
-    "tabOrder": 8000
+    "x": 24,
+    "y": 533,
+    "z": 6000,
+    "height": 124,
+    "width": 290,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "slicer",
@@ -28,13 +28,29 @@
               },
               "queryRef": "Dim_Player.ContractMonthsLeft",
               "nativeQueryRef": "ContractMonthsLeft",
+              "displayName": "Contract months left",
               "active": true
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Between'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

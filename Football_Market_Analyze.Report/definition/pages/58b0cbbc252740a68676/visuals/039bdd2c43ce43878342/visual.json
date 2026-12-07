@@ -1,14 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "039bdd2c43ce43878342",
-  "position": {
-    "x": 40,
-    "y": 150,
-    "z": 1,
-    "height": 880,
-    "width": 1840,
-    "tabOrder": 1
-  },
   "visual": {
     "visualType": "textbox",
     "objects": {
@@ -19,22 +11,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "1. Spend the €100m on 1–2 key players at €30–100m each, not on many cheap signings.",
+                    "value": "A. Who to buy",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "24pt",
                       "fontWeight": "bold",
-                      "color": "#1F4E79"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "Top-club signings at €30–60m became regular starters 50.0% of the time, at €60–100m 60.7%, under €10m only 18.9%. (Page 4 Deal Success)",
-                    "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#404040"
+                      "color": "#16241C"
                     }
                   }
                 ]
@@ -49,11 +30,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "2. Scout the Bundesliga first.",
+                    "value": "A1. Buy players who were regular starters last season.",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#1F4E79"
+                      "color": "#16241C"
                     }
                   }
                 ]
@@ -61,10 +42,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top clubs paid 0.88x market value for Bundesliga players and 49.2% became starters; for Premier League players 1.04x and 34.1%. (Page 2 Where and When to Buy)",
+                    "value": "75%+ of league minutes in the season before the move: 49.7% became starters; under 25% or no data: 10.4%. (Page 4)",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#404040"
+                      "fontSize": "16pt",
+                      "color": "#5C6B62"
                     }
                   }
                 ]
@@ -79,11 +60,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "3. Buy players aged 25–28 for the starting XI.",
+                    "value": "A2. Prefer players who already know the league.",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#1F4E79"
+                      "color": "#16241C"
                     }
                   }
                 ]
@@ -91,10 +72,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Top-club signings aged 25–28 became starters 37.0% of the time, vs 10.5% for players aged 20 or younger. (Page 4 Deal Success)",
+                    "value": "Signed from the same league: 39.2% became starters; from another league: 19.9%. Bundesliga players cost 0.88x market value. (Pages 4 and 2)",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#404040"
+                      "fontSize": "16pt",
+                      "color": "#5C6B62"
                     }
                   }
                 ]
@@ -109,11 +90,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "4. Judge spending by points per €m, not by the size of the budget.",
+                    "value": "A3. Buy the starting eleven at age 25–28; buy teenagers only as investments.",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#1F4E79"
+                      "color": "#16241C"
                     }
                   }
                 ]
@@ -121,10 +102,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Real Madrid won 513 league points with €190.4m net spend (1.05 points per €m spent); Man Utd won 380 with €862.0m (0.32). (Page 3 Club Efficiency)",
+                    "value": "Age 25–28: fee 0.89x market value, 37.0% starters, €57m per starter. Age 20 or under: 1.36x, 10.5%, €79m. (Page 4)",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#404040"
+                      "fontSize": "16pt",
+                      "color": "#5C6B62"
                     }
                   }
                 ]
@@ -139,11 +120,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "5. Shortlist for this summer: Christoph Baumgartner (RB Leipzig, 27, €40m) and Adrien Truffert (Bournemouth, 25, €30m).",
+                    "value": "A4. For attackers and midfielders, check minutes before goals.",
                     "textStyle": {
                       "fontSize": "18pt",
                       "fontWeight": "bold",
-                      "color": "#1F4E79"
+                      "color": "#16241C"
                     }
                   }
                 ]
@@ -151,10 +132,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "No. 1 midfielder and no. 1 defender in Player Finder for age 25–28; €70m in market value, about €74m at the 1.05x that top clubs pay at €30–60m. (Page 5 Player Finder, Page 4)",
+                    "value": "High output and starter last season: 45.9% became starters; high output but not a starter: 17.0%. (Page 4)",
                     "textStyle": {
-                      "fontSize": "14pt",
-                      "color": "#404040"
+                      "fontSize": "16pt",
+                      "color": "#5C6B62"
                     }
                   }
                 ]
@@ -164,6 +145,125 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DDE6DF'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "34D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "24D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "position": {
+    "x": 24,
+    "y": 263,
+    "z": 11000,
+    "height": 793,
+    "width": 612,
+    "tabOrder": 11000
   }
 }
